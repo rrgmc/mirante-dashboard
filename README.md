@@ -14,14 +14,14 @@ find_package(Qt6 6.10 REQUIRED COMPONENTS Widgets)
 include(FetchContent)
 FetchContent_Declare(mirante_dashboard
     URL https://github.com/rrgmc/mirante-dashboard/archive/refs/tags/v0.1.0.tar.gz
-    URL_HASH SHA256=<the checksum of that file>
+    URL_HASH SHA256=f9bfe578488ac7b0becb9085be343f395ca807c2f272e3dc32130d208834f4c2
     SYSTEM) # its headers never trip your warnings
 FetchContent_MakeAvailable(mirante_dashboard)
 
 target_link_libraries(my_app PRIVATE Mirante::Dashboard)
 ```
 
-There is no release yet. To build with a checkout of this repository in place of a release, configure your app with `-DFETCHCONTENT_SOURCE_DIR_MIRANTE_DASHBOARD=<the folder of the checkout>`.
+To build with a checkout of this repository in place of a release, configure your app with `-DFETCHCONTENT_SOURCE_DIR_MIRANTE_DASHBOARD=<the folder of the checkout>`.
 
 | Target | Has |
 |---|---|
