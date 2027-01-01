@@ -4,6 +4,20 @@ A library for Qt Widgets apps that show dashboards. The user adds panels, drags 
 
 It is C++20 and needs Qt 6.10 or newer with Qt Widgets, and CMake 3.25. It is for apps on Windows, macOS and Linux. CI builds and tests it on all three.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
+  <img src="docs/images/dashboard-light.png" width="900" alt="The example app: a row of dashboard tabs over two notes and a tab group with two lists">
+</picture>
+
+While the layout is being edited, a highlight shows where a dragged panel will land:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/edit-dark.png">
+  <img src="docs/images/edit-light.png" width="900" alt="The example app while its layout is edited: the lower half of a note is highlighted as the place for a new panel">
+</picture>
+
+The pictures show the [example app](examples/dashboard) on macOS.
+
 ## Use it in an app
 
 Your app finds its own Qt, fetches a release and links the library, which is then compiled with the app:
