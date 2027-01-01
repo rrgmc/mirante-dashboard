@@ -23,7 +23,7 @@ The pictures show the [example app](examples/dashboard) on macOS.
 The [latest release](https://github.com/rrgmc/mirante-dashboard/releases/latest) has the example app, ready to run:
 
 - **Windows 10 or newer, 64 bits:** `mirante-dashboard-example-<version>-windows-x64.exe` installs it for your user and needs no administrator. It is not signed, so SmartScreen warns about it: choose **More info**, then **Run anyway**.
-- **macOS 13 or newer, Apple silicon or Intel:** open `mirante-dashboard-example-<version>-macos.dmg` and drag the app to **Applications**. It is signed, and notarized by Apple. Only version 1.1.0 is not: macOS refuses its first start, and you choose **Open Anyway** under **System Settings > Privacy & Security**.
+- **macOS 13 or newer, Apple silicon or Intel:** open `mirante-dashboard-example-<version>-macos.dmg` and drag the app to **Applications**. It is signed, and notarized by Apple.
 
 ## Use it in an app
 
@@ -34,8 +34,8 @@ find_package(Qt6 6.10 REQUIRED COMPONENTS Widgets)
 
 include(FetchContent)
 FetchContent_Declare(mirante_dashboard
-    URL https://github.com/rrgmc/mirante-dashboard/archive/refs/tags/v1.1.0.tar.gz
-    URL_HASH SHA256=3212fd29b389881cd98d6bfe0e22a521de09bb7d7af716dc5b2a75c7fb2b97c7
+    URL https://github.com/rrgmc/mirante-dashboard/archive/refs/tags/v1.1.1.tar.gz
+    URL_HASH SHA256=8cb47ae2b3e67d169e7a0c55f7beff23063db42e9e780c2e59f675e6410707a5
     SYSTEM) # its headers never trip your warnings
 FetchContent_MakeAvailable(mirante_dashboard)
 
