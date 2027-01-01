@@ -15,3 +15,8 @@ add_executable(mirante_dashboard_example main.cpp)
 target_link_libraries(mirante_dashboard_example PRIVATE mirante_dashboard_example_parts)
 mirante_compile_options(mirante_dashboard_example)
 set_target_properties(mirante_dashboard_example PROPERTIES WIN32_EXECUTABLE ON) # no console
+
+# Its packages, which each release has (docs/design.md).
+if(PROJECT_IS_TOP_LEVEL)
+    include(packaging/Package.cmake)
+endif()
