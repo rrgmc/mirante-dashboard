@@ -1,0 +1,104 @@
+# Managed by personal-rules (v1.16.0); /personal-rules:check compares it with the template.
+name: CI
+
+# Pull request runs are titled "PR #<number>: <title>"; an empty run-name keeps GitHub's default.
+run-name: >-
+  ${{ github.event_name == 'pull_request'
+  && format('PR #{0}: {1}', github.event.pull_request.number, github.event.pull_request.title)
+  || (github.event_name == 'schedule' || inputs.refresh) && 'Cache refresh'
+  || '' }}
+
+on:
+  push:
+    branches: [master]
+  # labeled/unlabeled: the label ci:full runs every platform; adding or removing it re-runs CI.
+  # Do not add it by default: it builds macOS, which the merge queue builds anyway.
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  # The merge queue's runs, when the repository turns the queue on; they run every platform.
+  merge_group:
+  # The release runs this workflow on the tag, with every platform, before it publishes.
+  workflow_call:
+  # Once a day, with a merge queue: the macOS build that pushes to master leave to the queue, to keep
+  # its caches fresh; it builds nothing when no code reached master since the day before.
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: Only refresh the caches of the platforms pushes after the merge queue skip
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run; every other run has a group of its own, because
+# a group keeps one waiting run and cancels the rest, and the full runs on master must all finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # docs, version or code, and which parts changed: docs-only and version-only changes skip builds.
+  # Tiered CI: a pull request builds on Linux; the merge queue, releases, pushes to master (without
+  # macOS when the merge queue built the commit) and the label ci:full run every platform.
+  # `ci-mode: full` in .github/personal-rules.yml runs every platform every time
+  # (/personal-rules:ci-mode full). ci:full costs macOS minutes, and the queue runs every platform
+  # anyway: only for a risky change in shared code.
+  # The variable CI_PAUSED, "on" for the repository or its organization, pauses CI
+  # (/personal-rules:ci-pause): this job is skipped, and with it every other, so no runner starts and
+  # CI result, skipped too, lets the merge through. A release's tag and a run by hand test as always.
+  changes:
+    if: vars.CI_PAUSED != 'on' || github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+    uses: RangelReale/personal-ai-rules/.github/workflows/changes.yml@v1.16.0
+    with:
+      refresh: ${{ github.event_name == 'schedule' || inputs.refresh == true }}
+      version-files: CMakeLists.txt
+      # More paths that never need a build (docs, *.md, .claude/, issue templates and editor
+      # settings are built in):
+      ignore: licenses/ Taskfile.yml .clang-format scripts/gcc-check.py
+      # Code that not every platform compiles: changing it also runs its platforms on a pull request.
+      # Linux runs on each of them, so it needs no line.
+      platforms: |
+        windows: tests/support/*_windows.* src/mirante/look/MacLook.cpp
+        macos: src/mirante/look/*_mac.* tests/support/*_posix.*
+      # Files with conditions for a platform, and the scripts that pin Qt.
+      full-paths: cmake/ scripts/setup.sh scripts/setup.ps1 tests/consumer/CMakeLists.txt
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.main == 'true'
+    uses: RangelReale/personal-ai-rules/.github/workflows/cpp-ci.yml@v1.16.0
+    with:
+      full: ${{ needs.changes.outputs.full }}  # all platforms only when it matters
+      platforms: ${{ needs.changes.outputs.platforms }}  # and one platform when its own code changed
+      matrix: >-
+        [
+          {"os": "ubuntu-26.04", "preset": "linux", "setup": "sh scripts/setup.sh"},
+          {"os": "windows-2025", "preset": "windows-ninja", "setup": "pwsh -File scripts/setup.ps1"},
+          {"os": "macos-26", "preset": "macos", "setup": "sh scripts/setup.sh"}
+        ]
+
+  # Fragments in changelog.d/; passes when the repository keeps none.
+  changelog:
+    needs: changes
+    if: github.event_name == 'pull_request'
+    uses: RangelReale/personal-ai-rules/.github/workflows/changelog-check.yml@v1.16.0
+
+  # The only check branch protection requires. Skipped jobs pass, so jobs can be added without
+  # touching the protection: list every other job in needs. Skipped itself only when CI is paused.
+  ci-result:
+    name: CI result
+    needs: [changes, build, changelog]
+    if: always() && needs.changes.result != 'skipped'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            case "$result" in success | skipped) ;; *) exit 1 ;; esac
+          done
