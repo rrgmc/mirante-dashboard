@@ -27,8 +27,8 @@ find_package(Qt6 6.10 REQUIRED COMPONENTS Widgets)
 
 include(FetchContent)
 FetchContent_Declare(mirante_dashboard
-    URL https://github.com/rrgmc/mirante-dashboard/archive/refs/tags/v0.1.0.tar.gz
-    URL_HASH SHA256=f9bfe578488ac7b0becb9085be343f395ca807c2f272e3dc32130d208834f4c2
+    URL https://github.com/rrgmc/mirante-dashboard/archive/refs/tags/v1.0.0.tar.gz
+    URL_HASH SHA256=feb624773345825e5edbd9599024f005d724d9f86d103ac7e74e308f05519eeb
     SYSTEM) # its headers never trip your warnings
 FetchContent_MakeAvailable(mirante_dashboard)
 
