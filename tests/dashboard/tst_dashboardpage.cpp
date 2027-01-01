@@ -15,13 +15,16 @@
 #include <QDialog>
 #include <QJsonArray>
 #include <QJsonObject>
+#include <QKeySequence>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
 #include <QPointer>
 #include <QPushButton>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QStackedWidget>
+#include <QTabWidget>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QToolButton>
@@ -343,6 +346,151 @@ private slots:
         QVERIFY(page->canMaximize());
     }
 
+    // a, then b over c and e, then d. The row of c and e is the higher one, and c the wider cell.
+    void moveFocus()
+    {
+        LayoutNode below = splitOf({panelCell("c"), panelCell("e")});
+        below.sizes = {2, 1};
+        LayoutNode middle = splitOf({panelCell("b"), below});
+        middle.dir = Qt::Vertical;
+        middle.sizes = {1, 2};
+        show(splitOf({panelCell("a"), middle, panelCell("d")}));
+        QTRY_VERIFY(frame({1, 1, 0})->width() > frame({1, 1, 1})->width());
+        QTRY_VERIFY(frame({1, 1, 0})->height() > frame({1, 0})->height());
+
+        frame({0})->setFocus();
+        QTRY_COMPARE(focused(), QStringLiteral("a"));
+        page->moveFocus(Edge::Left); // the edge of the dashboard
+        QCOMPARE(focused(), QStringLiteral("a"));
+        page->moveFocus(Edge::Top);
+        QCOMPARE(focused(), QStringLiteral("a"));
+
+        page->moveFocus(Edge::Right); // c shares more of the edge than b
+        QCOMPARE(focused(), QStringLiteral("c"));
+        page->moveFocus(Edge::Right); // not over e to d
+        QCOMPARE(focused(), QStringLiteral("e"));
+        page->moveFocus(Edge::Top);
+        QCOMPARE(focused(), QStringLiteral("b"));
+        page->moveFocus(Edge::Bottom);
+        QCOMPARE(focused(), QStringLiteral("c"));
+        page->moveFocus(Edge::Top);
+        page->moveFocus(Edge::Right); // from b straight to d
+        QCOMPARE(focused(), QStringLiteral("d"));
+        page->moveFocus(Edge::Left);
+        QCOMPARE(focused(), QStringLiteral("e"));
+        QVERIFY(!store->canUndo(id));
+
+        // The focus is the cell's, and stays while one is maximized.
+        QCOMPARE(page->focusWidget(), frame({1, 1, 1}));
+        page->toggleMaximized();
+        QVERIFY(page->isCellMaximized(frame({1, 1, 1})));
+        page->moveFocus(Edge::Left);
+        QVERIFY(page->isCellMaximized(frame({1, 1, 1})));
+        QCOMPARE(focused(), QStringLiteral("e"));
+    }
+
+    // A page that was not shown yet has no focus.
+    void moveFocusFromNowhere()
+    {
+        show(splitOf({panelCell("b"), tabsOf({panelCell("a"), panelCell("c")})}));
+        page = std::make_unique<DashboardPage>(
+            DashboardServices{*store, *registry, *editor, *locks, *display}, id);
+        page->switchTab(1);
+        QCOMPARE(focused(), QString());
+        QCOMPARE(tree().children[1].current, 0);
+        page->moveFocus(Edge::Right);
+        QCOMPARE(focused(), QStringLiteral("b"));
+    }
+
+    // The tabs above its cells make a group begin a little later than what is beside it.
+    void moveFocusToTabs()
+    {
+        LayoutNode below = splitOf({tabsOf({panelCell("b"), panelCell("hidden")}), panelCell("c")});
+        below.sizes = {3, 1};
+        LayoutNode all = splitOf({panelCell("a"), below});
+        all.dir = Qt::Vertical;
+        show(all);
+        QTRY_VERIFY(frame({1, 0, 0})->width() > frame({1, 1})->width());
+        QVERIFY(topOf({1, 0, 0}) > topOf({1, 1}));
+        frame({0})->setFocus();
+        QTRY_COMPARE(focused(), QStringLiteral("a"));
+        page->moveFocus(Edge::Bottom);
+        QCOMPARE(focused(), QStringLiteral("b"));
+        page->moveFocus(Edge::Right);
+        QCOMPARE(focused(), QStringLiteral("c"));
+        page->moveFocus(Edge::Left);
+        QCOMPARE(focused(), QStringLiteral("b")); // never one in a tab that is not in front
+    }
+
+    // A group of a, a group of b and c, and d, beside e.
+    void switchTab()
+    {
+        show(splitOf(
+            {tabsOf({panelCell("a"), tabsOf({panelCell("b"), panelCell("c")}), panelCell("d")}),
+             panelCell("e")}));
+        // The app can have its pages in tabs too, which are not the library's to change.
+        QTabWidget ofTheApp;
+        ofTheApp.addTab(page.get(), "Page");
+        ofTheApp.addTab(new QWidget, "Other");
+        const auto takeBack = qScopeGuard([this] { page->setParent(nullptr); });
+        ofTheApp.resize(900, 600);
+        ofTheApp.show();
+        QVERIFY(testing::waitForWindowExposed(&ofTheApp));
+
+        frame({0, 0})->setFocus();
+        QTRY_COMPARE(focused(), QStringLiteral("a"));
+        page->switchTab(1);
+        QCOMPARE(tree().children[0].current, 1);
+        QCOMPARE(focused(), QStringLiteral("b"));
+        page->switchTab(1); // of the group inside
+        QCOMPARE(focused(), QStringLiteral("c"));
+        page->switchTab(1); // and round
+        QCOMPARE(focused(), QStringLiteral("b"));
+        page->switchTab(-1);
+        QCOMPARE(focused(), QStringLiteral("c"));
+        QCOMPARE(tree().children[0].current, 1);
+        QVERIFY(!store->canUndo(id));
+
+        // Another tab was clicked, so the focused cell is out of sight, and its group too.
+        qobject_cast<QTabWidget *>(page->view()->widgetAt({0}))->setCurrentIndex(2);
+        page->switchTab(1);
+        QCOMPARE(tree().children[0].current, 0);
+        QCOMPARE(focused(), QStringLiteral("a"));
+        page->switchTab(-1);
+        QCOMPARE(focused(), QStringLiteral("d"));
+
+        page->toggleMaximized();
+        page->switchTab(1);
+        QVERIFY(page->isCellMaximized());
+        QCOMPARE(tree().children[0].current, 2);
+        page->toggleMaximized();
+
+        page->moveFocus(Edge::Right); // a cell in no group
+        QCOMPARE(focused(), QStringLiteral("e"));
+        page->switchTab(1);
+        QCOMPARE(focused(), QStringLiteral("e"));
+        QCOMPARE(tree().children[0].current, 2);
+        QCOMPARE(ofTheApp.currentIndex(), 0);
+    }
+
+    // The app's key is in the tooltip of every cell, also when it changes, and in a new one.
+    void maximizeKey()
+    {
+        const auto tip = [this](const NodePath &path) {
+            return frame(path)->findChild<QToolButton *>("maximizeButton")->toolTip();
+        };
+        const QKeySequence key(Qt::CTRL | Qt::ALT | Qt::Key_Z);
+        const QString named =
+            QStringLiteral("Maximize (%1)").arg(key.toString(QKeySequence::NativeText));
+        show(splitOf({panelCell("a"), panelCell("b")}));
+        QCOMPARE(tip({0}), QStringLiteral("Maximize"));
+        display->setMaximizeKey(key);
+        QCOMPARE(tip({0}), named);
+        QCOMPARE(tip({1}), named);
+        editor->cellCommand(id, {0}, LayoutEditor::CellCommand::Duplicate);
+        QCOMPARE(tip({1}), named);
+    }
+
     // It may move to another window, or go, at any time.
     void goesWhileMaximized()
     {
@@ -354,6 +502,15 @@ private slots:
     }
 
 private:
+    static LayoutNode tabsOf(std::vector<LayoutNode> children)
+    {
+        LayoutNode node;
+        node.kind = LayoutNode::Kind::Tabs;
+        node.titles.assign(children.size(), "Tab");
+        node.children = std::move(children);
+        return node;
+    }
+
     void editThePanel(const NodePath &path, const QString &title)
     {
         emit page->view()->cellMenuRequested(path, QPoint());
@@ -386,6 +543,17 @@ private:
         page->show();
         QVERIFY(testing::waitForWindowExposed(page.get()));
     }
+    // The ID of the panel in the cell that commands act on, and that alone is marked.
+    QString focused() const
+    {
+        QStringList marked;
+        for (const NodePath &path : layout::cellPaths(tree())) {
+            if (frame(path)->isCellFocused())
+                marked << layout::nodeAt(tree(), path)->panel->id;
+        }
+        return marked.join(' ');
+    }
+    int topOf(const NodePath &path) const { return frame(path)->mapTo(page.get(), QPoint()).y(); }
     LayoutNode tree() const { return *store->layout(id); }
     CellFrame *frame(const NodePath &path) const
     {

@@ -12,9 +12,11 @@
 #include <QApplication>
 #include <QPaintEvent>
 #include <QPainter>
+#include <QTabWidget>
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <limits>
 #include <vector>
 
 namespace mirante
@@ -30,6 +32,61 @@ bool isEmptyCell(const LayoutView &view, const QWidget *cell)
     const std::optional<NodePath> path = cell ? view.pathOf(cell) : std::nullopt;
     const LayoutNode *node = path ? layout::nodeAt(view.tree(), *path) : nullptr;
     return node && node->kind == LayoutNode::Kind::Cell && !node->panel;
+}
+
+// The cell that lies next to `current` on that side, or null. Of several, the one that shares the
+// longest edge with it, and then the first.
+QWidget *nextCell(const LayoutView &view, const QWidget *current, Edge side)
+{
+    struct Candidate {
+        QWidget *cell;
+        int begins; // how far its sides are from `current`
+        int ends;
+        int shared;
+    };
+    const auto placeOf = [&view](const QWidget *cell) {
+        return QRect(cell->mapTo(&view, QPoint()), cell->size());
+    };
+    const QRect from = placeOf(current);
+    std::vector<Candidate> candidates;
+    int nearestEnd = std::numeric_limits<int>::max();
+    for (QWidget *cell : view.visibleCells()) {
+        const QRect to = placeOf(cell);
+        Candidate candidate{cell, 0, 0, 0};
+        switch (side) {
+        case Edge::Left:
+            candidate.begins = from.left() - to.right();
+            candidate.ends = from.left() - to.left();
+            break;
+        case Edge::Right:
+            candidate.begins = to.left() - from.right();
+            candidate.ends = to.right() - from.right();
+            break;
+        case Edge::Top:
+            candidate.begins = from.top() - to.bottom();
+            candidate.ends = from.top() - to.top();
+            break;
+        case Edge::Bottom:
+            candidate.begins = to.top() - from.bottom();
+            candidate.ends = to.bottom() - from.bottom();
+            break;
+        }
+        candidate.shared =
+            side == Edge::Left || side == Edge::Right
+                ? std::min(from.bottom(), to.bottom()) - std::max(from.top(), to.top())
+                : std::min(from.right(), to.right()) - std::max(from.left(), to.left());
+        if (candidate.begins <= 0 || candidate.shared <= 0)
+            continue;
+        candidates.push_back(candidate);
+        nearestEnd = std::min(nearestEnd, candidate.ends);
+    }
+    // One that begins where another has ended is behind it. The tabs above a cell make it begin a
+    // little later than those beside it, so the distance alone does not tell.
+    std::erase_if(candidates, [nearestEnd](const Candidate &candidate) {
+        return candidate.begins > nearestEnd;
+    });
+    const auto found = std::ranges::max_element(candidates, {}, &Candidate::shared);
+    return found == candidates.end() ? nullptr : found->cell;
 }
 
 } // namespace
@@ -134,6 +191,48 @@ void DashboardPage::focusMovedTo(QWidget *widget)
         return;
     m_focused = cell;
     showFocus();
+}
+
+// Marks it at once, also in a window that is not active and so sends no change of the focus.
+void DashboardPage::focusCell(QWidget *cell)
+{
+    cell->setFocus(Qt::ShortcutFocusReason);
+    m_focused = cell;
+    showFocus();
+}
+
+void DashboardPage::moveFocus(Edge side)
+{
+    const std::vector<QWidget *> cells = m_view->visibleCells();
+    if (m_maximized || cells.empty())
+        return;
+    const bool isInSight = std::ranges::find(cells, m_focused.data()) != cells.end();
+    if (QWidget *cell = isInSight ? nextCell(*m_view, m_focused, side) : cells.front())
+        focusCell(cell);
+}
+
+void DashboardPage::switchTab(int step)
+{
+    if (m_maximized || !m_focused)
+        return;
+    // From the cell, which may be in a tab that is no longer in front, up to the view: what is
+    // above that is the app's.
+    QTabWidget *tabs = nullptr;
+    for (QWidget *above = m_focused->parentWidget(); above && above != m_view && !tabs;
+         above = above->parentWidget()) {
+        if (auto *group = qobject_cast<QTabWidget *>(above); group && group->isVisibleTo(m_view))
+            tabs = group;
+    }
+    if (!tabs || tabs->count() < 2)
+        return;
+    const int count = tabs->count();
+    tabs->setCurrentIndex(((tabs->currentIndex() + step) % count + count) % count);
+    for (QWidget *cell : m_view->visibleCells()) {
+        if (tabs->isAncestorOf(cell)) {
+            focusCell(cell);
+            return;
+        }
+    }
 }
 
 // The mark tells one cell from the others, so a single cell has none.

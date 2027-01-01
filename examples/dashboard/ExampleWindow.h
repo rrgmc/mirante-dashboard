@@ -32,6 +32,7 @@ public:
 private:
     void buildTabs();
     void buildEditBar();
+    void buildKeys();
 
     void newDashboard();
     void addTab(const QString &dashboard); // and goes to it

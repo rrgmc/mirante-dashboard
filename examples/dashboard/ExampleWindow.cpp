@@ -2,6 +2,7 @@
 
 #include "ExampleDashboards.h"
 #include "mirante/dashboard/DashboardDialog.h"
+#include "mirante/dashboard/DashboardDisplay.h"
 #include "mirante/dashboard/DashboardTabBar.h"
 #include "mirante/dashboard/EditBar.h"
 #include "mirante/dashboard/PanelTypeList.h"
@@ -10,6 +11,7 @@
 
 #include <QHBoxLayout>
 #include <QPushButton>
+#include <QShortcut>
 #include <QStackedWidget>
 #include <QStatusBar>
 #include <QToolButton>
@@ -33,6 +35,7 @@ ExampleWindow::ExampleWindow(ExampleDashboards &dashboards, QWidget *parent)
     m_stack = new QStackedWidget;
     buildTabs();
     buildEditBar();
+    buildKeys();
 
     auto *newButton = new QToolButton;
     newButton->setObjectName(QStringLiteral("newDashboard"));
@@ -120,6 +123,27 @@ void ExampleWindow::buildEditBar()
     m_editBar->row()->addWidget(m_add);
     m_editBar->row()->addWidget(undo);
     m_editBar->row()->addWidget(done);
+}
+
+// The library has the commands, and the app chooses their keys.
+void ExampleWindow::buildKeys()
+{
+    const QKeySequence maximize(Qt::CTRL | Qt::SHIFT | Qt::Key_M);
+    new QShortcut(maximize, this, [this] { m_pages.at(current())->toggleMaximized(); });
+    m_services.display.setMaximizeKey(maximize); // for the tooltip of the button
+
+    const auto moveWith = [this](Qt::Key arrow, mirante::Edge side) {
+        new QShortcut(QKeySequence(Qt::CTRL | Qt::ALT | arrow), this,
+                      [this, side] { m_pages.at(current())->moveFocus(side); });
+    };
+    moveWith(Qt::Key_Left, mirante::Edge::Left);
+    moveWith(Qt::Key_Right, mirante::Edge::Right);
+    moveWith(Qt::Key_Up, mirante::Edge::Top);
+    moveWith(Qt::Key_Down, mirante::Edge::Bottom);
+    // Ctrl+Tab, and what else the system has for it.
+    new QShortcut(QKeySequence::NextChild, this, [this] { m_pages.at(current())->switchTab(1); });
+    new QShortcut(QKeySequence::PreviousChild, this,
+                  [this] { m_pages.at(current())->switchTab(-1); });
 }
 
 QString ExampleWindow::current() const
