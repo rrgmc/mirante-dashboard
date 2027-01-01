@@ -63,7 +63,8 @@ The secrets are in the environment `release` of the repository on GitHub, which 
 | Secret | Value |
 |---|---|
 | `MACOS_CERTIFICATE_P12` | the certificate "Developer ID Application" with its private key, exported as a `.p12` file, in base64 |
-| `MACOS_CERTIFICATE_PASSWORD` | the password of that file |
+| `MACOS_CERTIFICATES_P12_B64` | not needed: a second such file with the same password, when the certificate is in that one |
+| `MACOS_CERTIFICATE_PASSWORD` | the password of the files |
 | `NOTARY_API_KEY` | the contents of an App Store Connect API key, `AuthKey_<key ID>.p8` |
 | `NOTARY_API_KEY_ID` | the ID of that key |
 | `NOTARY_API_ISSUER` | the issuer ID above the list of keys in App Store Connect |
