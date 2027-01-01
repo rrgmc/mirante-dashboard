@@ -325,7 +325,7 @@ void DashboardTabBar::contextMenuEvent(QContextMenuEvent *event)
 
 void DashboardTabBar::dragEnterEvent(QDragEnterEvent *event)
 {
-    if (event->mimeData()->hasFormat(QLatin1String(dragMimeType)))
+    if (dragPayload(event->mimeData()))
         event->accept();
 }
 

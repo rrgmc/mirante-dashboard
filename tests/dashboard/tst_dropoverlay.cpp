@@ -8,7 +8,11 @@
 #include "mirante/dashboard/layout/LayoutView.h"
 #include "support/Wait.h"
 
+#include <QCoreApplication>
 #include <QDragEnterEvent>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QMimeData>
 #include <QSignalSpy>
 #include <QTabBar>
@@ -79,14 +83,26 @@ private slots:
         QVERIFY(!dragPayload(nullptr));
         const QMimeData empty;
         QVERIFY(!dragPayload(&empty));
-        for (const char *bad : {"not json", "[1, 2]", "{}", "{\"type\": 3}",
-                                "{\"dashboard\": \"d\", \"path\": [0, -1]}",
+        const auto read = [](QJsonObject json, qint64 process) {
+            json.insert("process", process);
+            QMimeData mime;
+            mime.setData(QLatin1String(dragMimeType), QJsonDocument(json).toJson());
+            return dragPayload(&mime);
+        };
+        const qint64 own = QCoreApplication::applicationPid();
+        QVERIFY(read({{"newType", "beta"}}, own));
+        for (const char *bad : {"{}", "{\"type\": 3}", "{\"dashboard\": \"d\", \"path\": [0, -1]}",
                                 "{\"dashboard\": \"d\", \"path\": [0.5]}",
-                                "{\"dashboard\": \"d\", \"path\": 3}", "{\"path\": [0]}"}) {
+                                "{\"dashboard\": \"d\", \"path\": 3}", "{\"path\": [0]}"})
+            QVERIFY2(!read(QJsonDocument::fromJson(bad).object(), own), bad);
+        for (const char *bad : {"not json", "[1, 2]", "{\"newType\": \"beta\"}"}) {
             QMimeData text;
             text.setData(QLatin1String(dragMimeType), bad);
             QVERIFY2(!dragPayload(&text), bad);
         }
+        // Of another app with this library.
+        QVERIFY(!read({{"newType", "beta"}}, own + 1));
+        QVERIFY(!read({{"dashboard", "d"}, {"path", QJsonArray{0}}}, own + 1));
     }
 
     void zones()

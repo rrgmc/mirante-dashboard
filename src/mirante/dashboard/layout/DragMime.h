@@ -35,9 +35,11 @@ struct DragPayload {
     friend bool operator==(const DragPayload &a, const DragPayload &b) = default;
 };
 
+// Only for this program: two apps with this library share the format, and a dashboard or a panel
+// type of one means nothing in the other.
 std::unique_ptr<QMimeData> dragMimeData(const DragPayload &payload);
 
-// Returns nullopt if the data does not hold a valid payload.
+// Returns nullopt if the data does not hold a valid payload of this program.
 std::optional<DragPayload> dragPayload(const QMimeData *mime);
 
 } // namespace mirante

@@ -3,6 +3,7 @@
 // Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
 #include "mirante/dashboard/layout/DragMime.h"
 
+#include <QCoreApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -18,6 +19,7 @@ const QString kNewType = QStringLiteral("newType");
 const QString kDashboard = QStringLiteral("dashboard");
 const QString kPath = QStringLiteral("path");
 const QString kPanel = QStringLiteral("panel");
+const QString kProcess = QStringLiteral("process");
 
 } // namespace
 
@@ -34,6 +36,7 @@ std::unique_ptr<QMimeData> dragMimeData(const DragPayload &payload)
     } else {
         json = {{kNewType, payload.newType}};
     }
+    json.insert(kProcess, QCoreApplication::applicationPid());
     auto mime = std::make_unique<QMimeData>();
     mime->setData(QString::fromLatin1(dragMimeType),
                   QJsonDocument(json).toJson(QJsonDocument::Compact));
@@ -46,6 +49,9 @@ std::optional<DragPayload> dragPayload(const QMimeData *mime)
     if (!mime || !mime->hasFormat(type))
         return std::nullopt;
     const QJsonObject json = QJsonDocument::fromJson(mime->data(type)).object();
+
+    if (json.value(kProcess).toInteger() != QCoreApplication::applicationPid())
+        return std::nullopt;
 
     if (const QString newType = json.value(kNewType).toString(); !newType.isEmpty())
         return DragPayload{newType, std::nullopt};
