@@ -23,7 +23,7 @@ The pictures show the [example app](examples/dashboard) on macOS.
 The [latest release](https://github.com/rrgmc/mirante-dashboard/releases/latest) has the example app, ready to run:
 
 - **Windows 10 or newer, 64 bits:** `mirante-dashboard-example-<version>-windows-x64.exe` installs it for your user and needs no administrator. It is not signed, so SmartScreen warns about it: choose **More info**, then **Run anyway**.
-- **macOS 13 or newer, Apple silicon or Intel:** open `mirante-dashboard-example-<version>-macos.dmg` and drag the app to **Applications**. It is not notarized by Apple, so macOS refuses its first start: then choose **Open Anyway** under **System Settings > Privacy & Security**.
+- **macOS 13 or newer, Apple silicon or Intel:** open `mirante-dashboard-example-<version>-macos.dmg` and drag the app to **Applications**. It is signed, and notarized by Apple. Only version 1.1.0 is not: macOS refuses its first start, and you choose **Open Anyway** under **System Settings > Privacy & Security**.
 
 ## Use it in an app
 

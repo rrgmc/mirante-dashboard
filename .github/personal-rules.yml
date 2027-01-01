@@ -6,5 +6,6 @@ language: cpp               # the main language, which holds the version
 features: [ci, release, changelog, license]
 custom: [release]           # a C++ library whose example has packages, for which there is no template
 components: []
+release-environment: release  # GitHub environment holding the signing secrets
 # Heavy commands that take turns on a computer that opted in (/personal-rules:build-queue).
 build-queue: ["task test", "task build", "task gcc-check", "cmake --build", "ctest", "!cmake --build*--target*", "!ctest*-R*"]
