@@ -1,0 +1,10 @@
+# personal-rules: what this repository opted into. /personal-rules:check audits against it, and
+# the always-on rules read `stage` to decide how work reaches master.
+version: 1.16.0             # personal-rules version last applied
+stage: early                # early: merge locally, no CI | established: PR-only master, CI result required
+language: cpp               # the main language, which holds the version
+features: [changelog, license]
+custom: []
+components: []
+# Heavy commands that take turns on a computer that opted in (/personal-rules:build-queue).
+build-queue: ["task test", "task build", "cmake --build", "ctest", "!cmake --build*--target*", "!ctest*-R*"]
