@@ -33,7 +33,7 @@ Done when all tests pass in a build of this repository alone, and the consumer b
 
 ## P2 Ready for other repositories
 
-1. [ ] Add CI on Windows, macOS and Linux. Windows and Linux have not compiled this code as a library yet.
+1. [x] Add CI on Windows, macOS and Linux.
 2. [ ] Make the repository public. `FetchContent` cannot read the archive of a private one without a token, and High Raven is public.
 3. [ ] Release `v0.1.0`.
 
