@@ -52,6 +52,14 @@
       }
     },
     {
+      "name": "macos-package",
+      "inherits": "macos",
+      "displayName": "macOS, for Apple silicon and Intel (packages)",
+      "cacheVariables": {
+        "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64"
+      }
+    },
+    {
       "name": "linux",
       "inherits": "base",
       "displayName": "Linux",
@@ -95,6 +103,11 @@
       "name": "macos-debug",
       "configurePreset": "macos",
       "configuration": "Debug"
+    },
+    {
+      "name": "macos-package",
+      "configurePreset": "macos-package",
+      "configuration": "Release"
     },
     {
       "name": "linux",
@@ -153,6 +166,12 @@
       "inherits": "base",
       "configurePreset": "macos",
       "configuration": "Debug"
+    },
+    {
+      "name": "macos-package",
+      "inherits": "base",
+      "configurePreset": "macos-package",
+      "configuration": "Release"
     },
     {
       "name": "linux",

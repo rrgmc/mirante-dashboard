@@ -57,12 +57,14 @@ jobs:
       version-files: CMakeLists.txt
       # More paths that never need a build (docs, *.md, .claude/, issue templates and editor
       # settings are built in):
-      ignore: licenses/ Taskfile.yml .clang-format scripts/gcc-check.py
+      ignore: >-
+        licenses/ Taskfile.yml .clang-format scripts/gcc-check.py scripts/make-icons.py
+        examples/dashboard/packaging/licenses/ examples/dashboard/packaging/check.*
       # Code that not every platform compiles: changing it also runs its platforms on a pull request.
       # Linux runs on each of them, so it needs no line.
       platforms: |
-        windows: tests/support/*_windows.* src/mirante/look/MacLook.cpp
-        macos: src/mirante/look/*_mac.* tests/support/*_posix.*
+        windows: tests/support/*_windows.* src/mirante/look/MacLook.cpp examples/dashboard/packaging/*_windows.* examples/dashboard/packaging/example.rc.in examples/dashboard/packaging/example.ico
+        macos: src/mirante/look/*_mac.* tests/support/*_posix.* examples/dashboard/packaging/*_mac.* examples/dashboard/packaging/example.icns
       # Files with conditions for a platform, and the scripts that pin Qt.
       full-paths: cmake/ scripts/setup.sh scripts/setup.ps1 tests/consumer/CMakeLists.txt
 

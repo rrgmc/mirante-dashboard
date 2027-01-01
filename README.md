@@ -18,6 +18,13 @@ While the layout is being edited, a highlight shows where a dragged panel will l
 
 The pictures show the [example app](examples/dashboard) on macOS.
 
+## Try the example
+
+Each [release](https://github.com/rrgmc/mirante-dashboard/releases/latest) after 1.0.0 has the example app, ready to run:
+
+- **Windows 10 or newer, 64 bits:** `mirante-dashboard-example-<version>-windows-x64.exe` installs it for your user and needs no administrator. It is not signed, so SmartScreen warns about it: choose **More info**, then **Run anyway**.
+- **macOS 13 or newer, Apple silicon or Intel:** open `mirante-dashboard-example-<version>-macos.dmg` and drag the app to **Applications**. It is not notarized by Apple, so macOS refuses its first start: then choose **Open Anyway** under **System Settings > Privacy & Security**.
+
 ## Use it in an app
 
 Your app finds its own Qt, fetches a release and links the library, which is then compiled with the app:
@@ -58,6 +65,7 @@ To build with a checkout of this repository in place of a release, configure you
 ```sh
 task setup   # downloads Qt into $QT_ROOT or .qt/ (needs uv)
 task test    # builds, and runs the tests
+task package # makes the package of the example, on Windows (needs Inno Setup 6) and macOS
 ```
 
 Without [go-task](https://taskfile.dev): run `scripts/setup.sh` or `scripts/setup.ps1`, then `cmake --preset macos`, `cmake --build --preset macos` and `ctest --preset macos`, or the same with `windows` or `linux`.

@@ -1,0 +1,10 @@
+This package holds libraries of Qt 6.10.3 (https://www.qt.io), as the Qt Project publishes them.
+Copyright (C) The Qt Company Ltd. and other contributors.
+
+The app uses them under the GNU Lesser General Public License version 3 (lgpl-3.0.txt), which adds
+permissions to the GNU General Public License version 3 (gpl-3.0.txt). Qt's source code is at
+https://download.qt.io/archive/qt/6.10/6.10.3/. The libraries are files of their own, so they can be
+replaced by others that were built from it.
+
+Qt contains code of other projects, under the licenses that
+https://doc.qt.io/qt-6.10/licenses-used-in-qt.html lists.

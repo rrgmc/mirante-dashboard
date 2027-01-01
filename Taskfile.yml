@@ -45,7 +45,21 @@ tasks:
     desc: 'Build and start the example, its dashboards in the build folder'
     deps: [build]
     cmds:
-      - '"{{.ROOT_DIR}}/build/{{.PRESET}}/bin/Release/mirante_dashboard_example" "{{.ROOT_DIR}}/build/{{.PRESET}}/example"'
+      - cmd: '"{{.ROOT_DIR}}/build/{{.PRESET}}/bin/Release/mirante_dashboard_example" "{{.ROOT_DIR}}/build/{{.PRESET}}/example"'
+        platforms: [windows, linux]
+      - cmd: '"{{.ROOT_DIR}}/build/{{.PRESET}}/bin/Release/Mirante Dashboard Example.app/Contents/MacOS/Mirante Dashboard Example" "{{.ROOT_DIR}}/build/{{.PRESET}}/example"'
+        platforms: [darwin]
+
+  package:
+    desc: 'Make the package of the example in the build folder: a setup on Windows (needs Inno Setup 6), a disk image on macOS'
+    platforms: [windows, darwin]
+    deps: [setup]
+    vars:
+      PRESET: '{{if eq OS "windows"}}windows{{else}}macos-package{{end}}'
+    cmds:
+      - cmake --preset {{.PRESET}}
+      - cmake --build --preset {{.PRESET}} -j {{.JOBS}} --target mirante_dashboard_example
+      - cmd: cd build/{{.PRESET}} && cpack -C Release
 
   gcc-check:
     desc: 'On a Mac, find compile errors that only Linux and Windows report, in what changed (all files: task gcc-check -- --all)'

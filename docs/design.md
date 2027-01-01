@@ -46,3 +46,13 @@ The library never opens a folder that the app did not name, and the app gives th
 ## The look
 
 `AppStyle` changes the style of the system in places, and the widgets are drawn for it: set it with `QApplication::setStyle()`. Where `macLook()` is true, on macOS, it follows the conventions there.
+
+## The packages of the example
+
+`examples/dashboard/packaging` makes a setup for Windows and a disk image for macOS out of the example, and the release attaches them. They are for people who want to see the dashboards before they use the library. An app that fetches the library gets none of this, as it changes settings of CPack that are the app's own.
+
+- **Qt is inside,** as libraries of its own, which its license asks for. The license texts are in the package.
+- **The setup** comes from Inno Setup through CPack. It installs for one user, so it needs no administrator.
+- **The disk image** has one app for Apple silicon and Intel, from the preset `macos-package`.
+- **Neither names a developer.** Windows and macOS warn before the first start.
+- **The release starts each package** on a fresh computer before it publishes them. A missing library would show only there.
