@@ -1,0 +1,36 @@
+# Written for this repository (`custom` in .github/personal-rules.yml), after the personal-rules
+# template for a Go or Rust library.
+name: Release
+
+# Pushing a tag vX.Y.Z (or vX.Y.Z-rc.N, a prerelease) checks that it matches CMakeLists.txt, and
+# publishes the GitHub release: the changelog section as notes, no files, as apps build from the
+# archive of the tag. It compiles and tests nothing. To redo a failed run, re-run its failed jobs.
+run-name: Release ${{ github.ref_name }}
+
+on:
+  push:
+    tags: ['v[0-9]*.[0-9]*.[0-9]*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    uses: RangelReale/personal-ai-rules/.github/workflows/release-check.yml@v1.16.0
+    with:
+      version-files: CMakeLists.txt
+
+  publish:
+    needs: [check]
+    permissions:
+      contents: write
+    uses: RangelReale/personal-ai-rules/.github/workflows/release-publish.yml@v1.16.0
+    with:
+      tag: ${{ needs.check.outputs.tag }}
+      version: ${{ needs.check.outputs.version }}
+      prerelease: ${{ needs.check.outputs.prerelease }}
+      assets: false
