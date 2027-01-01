@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(mirante_dashboard VERSION 0.1.0 LANGUAGES CXX
+project(mirante_dashboard VERSION 1.0.0 LANGUAGES CXX
     DESCRIPTION "Dashboards of panels for Qt Widgets apps"
     HOMEPAGE_URL "https://github.com/rrgmc/mirante-dashboard")
 

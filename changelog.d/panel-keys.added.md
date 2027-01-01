@@ -1,2 +1,0 @@
-- `DashboardPage::moveFocus()` moves the focus to the next panel on a side, and `switchTab()` opens the next or the previous tab of a tab group. The app chooses the keys.
-- `DashboardDisplay::setMaximizeKey()` gives the key that the tooltip of the maximize button names.
