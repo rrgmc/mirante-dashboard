@@ -52,10 +52,10 @@ Without [go-task](https://taskfile.dev): run `scripts/setup.sh` or `scripts/setu
 
 The code was written for [High Raven](https://github.com/rrgmc/highraven). The layout, its editor and the row of tabs came there from [Mirante](https://github.com/rrgmc/mirante-core), an app that is no longer maintained. Files that were copied say so at their start, and `licenses/` has the licenses.
 
-## Author
-
-Rangel Reale <realerangel@gmail.com>
-
 ## License
 
 [MIT](LICENSE)
+
+## Author
+
+Rangel Reale <realerangel@gmail.com>
