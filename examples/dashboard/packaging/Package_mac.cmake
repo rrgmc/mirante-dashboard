@@ -19,7 +19,7 @@ qt_generate_deploy_app_script(TARGET mirante_dashboard_example OUTPUT_SCRIPT exa
     NO_TRANSLATIONS)
 install(SCRIPT ${example_deploy})
 # Qt in the bundle breaks its signature, and macOS on Apple silicon starts no unsigned code. This one
-# names no developer, so a downloaded copy needs Open Anyway in System Settings.
+# names no developer. The release signs the app again, with sign.sh.
 install(CODE "
     set(app \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${example_name}.app\")
     execute_process(COMMAND codesign --force --deep --sign - \"\${app}\"

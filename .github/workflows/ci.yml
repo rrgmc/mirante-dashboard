@@ -59,7 +59,7 @@ jobs:
       # settings are built in):
       ignore: >-
         licenses/ Taskfile.yml .clang-format scripts/gcc-check.py scripts/make-icons.py
-        examples/dashboard/packaging/licenses/ examples/dashboard/packaging/check.*
+        examples/dashboard/packaging/licenses/ examples/dashboard/packaging/check.* examples/dashboard/packaging/sign.sh
       # Code that not every platform compiles: changing it also runs its platforms on a pull request.
       # Linux runs on each of them, so it needs no line.
       platforms: |
