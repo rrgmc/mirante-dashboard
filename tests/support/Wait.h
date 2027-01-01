@@ -6,7 +6,6 @@
 #include <QCoreApplication>
 #include <QElapsedTimer>
 #include <QEvent>
-#include <QSignalSpy>
 #include <QTest>
 #include <QTimer>
 
@@ -34,7 +33,7 @@
 // condition every 50 ms. With both ends of a connection in this thread, every step of it waits for
 // such a sleep, and a connection that takes 50 ms takes 400. Here an event is handled as soon as it
 // comes, and the condition is looked at after each pass.
-namespace highraven::testing
+namespace mirante::testing
 {
 
 // Waits for events, for 10 ms at most, as not every condition changes with an event of this thread.
@@ -53,73 +52,6 @@ inline void handleNextEvents()
     QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
 }
 
-// Until `condition` holds, as QTest::qWaitFor(), with the limit that waitLimit() makes of `asked`.
-// False when it did not, after a warning if the deadline ended the wait.
-template <typename Condition>
-[[nodiscard]] bool waitUntil(Condition condition, std::chrono::milliseconds asked = {})
-{
-    const std::chrono::milliseconds limit = waitLimit(asked);
-    QElapsedTimer clock;
-    clock.start();
-    while (!condition()) {
-        if (clock.durationElapsed() >= limit) {
-            if (isPastTheDeadline())
-                sayWaitFailed("a condition", limit);
-            return false;
-        }
-        handleNextEvents();
-    }
-    return true;
-}
-template <typename Condition>
-[[nodiscard]] bool waitUntil(Condition condition, int askedMs)
-{
-    return waitUntil(condition, std::chrono::milliseconds(askedMs));
-}
-
-// Until `spy` has one more signal, as QSignalSpy::wait(), with the limits of waitUntil().
-[[nodiscard]] inline bool waitForSignal(QSignalSpy &spy, std::chrono::milliseconds asked = {})
-{
-    const qsizetype before = spy.size();
-    return waitUntil([&spy, before] { return spy.size() > before; }, asked);
-}
-
-// To see that nothing happens: whether `condition` stays false for the whole of `time`, which no
-// floor or deadline changes. With a time of the test's own (VirtualTime.h) it is that one which
-// passes, with many turns of the event loop in it however slow the machine is.
-template <typename Condition>
-[[nodiscard]] bool staysFalse(Condition condition, std::chrono::milliseconds time)
-{
-    if (TestClock *own = TestClock::current) {
-        const SteadyClock::time_point end = own->time() + time;
-        while (!condition()) {
-            if (own->time() >= end)
-                return true;
-            if (isPastTheDeadline()) {
-                sayWaitFailed("the test's time to pass", time);
-                return false;
-            }
-            own->handleNextEvents(TestClock::Passing::Always);
-            QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
-        }
-        return false;
-    }
-    QElapsedTimer clock;
-    clock.start();
-    while (!condition()) {
-        if (clock.durationElapsed() >= time)
-            return true;
-        handleNextEvents();
-    }
-    return false;
-}
-
-// Handles events for `time`, as QTest::qWait() but at once as they come.
-inline void handleEventsFor(std::chrono::milliseconds time)
-{
-    (void)staysFalse([] { return false; }, time);
-}
-
 #ifdef QT_WIDGETS_LIB
 // Waits until `widget` is exposed, using waitLimitMs() instead of Qt's 5 s default.
 [[nodiscard]] inline bool waitForWindowExposed(QWidget *widget,
@@ -134,8 +66,7 @@ inline void handleEventsFor(std::chrono::milliseconds time)
 }
 
 // Waits until `widget` is active, using waitLimitMs() instead of Qt's 5 s default.
-[[nodiscard]] inline bool waitForWindowActive(QWidget *widget,
-                                              std::chrono::milliseconds asked = {})
+[[nodiscard]] inline bool waitForWindowActive(QWidget *widget, std::chrono::milliseconds asked = {})
 {
     const int ms = waitLimitMs(asked);
     if (QTest::qWaitForWindowActive(widget, ms))
@@ -233,7 +164,7 @@ void onDialogShown(const QString &name, Does does, std::chrono::milliseconds ask
 }
 #endif
 
-} // namespace highraven::testing
+} // namespace mirante::testing
 
 // The macros that all of Qt's QTRY_* expand to (6.10.3). Should another version of Qt call them
 // something else, these would no longer be used, and that has to be seen.
@@ -255,7 +186,7 @@ void onDialogShown(const QString &name, Does does, std::chrono::milliseconds ask
     for (; qt_test_i < timeoutValueMs &&                                                           \
            !(QTest::runningTest() && QTest::currentTestResolved()) && !(expr);                     \
          qt_test_i = std::chrono::milliseconds(qt_test_clock.elapsed())) {                         \
-        highraven::testing::handleNextEvents();                                                    \
+        mirante::testing::handleNextEvents();                                                      \
     }
 
 // The limit as waitLimit() makes it, and no second wait after it. The QVERIFY or QCOMPARE that
@@ -263,7 +194,7 @@ void onDialogShown(const QString &name, Does does, std::chrono::milliseconds ask
 #undef QTRY_IMPL
 #define QTRY_IMPL(expr, timeoutAsGiven)                                                            \
     const auto qt_test_timeoutAsMs =                                                               \
-        highraven::testing::waitLimit(std::chrono::milliseconds{timeoutAsGiven});                  \
+        mirante::testing::waitLimit(std::chrono::milliseconds{timeoutAsGiven});                    \
     QTRY_LOOP_IMPL(expr, qt_test_timeoutAsMs, 0)                                                   \
     if (!(QTest::runningTest() && QTest::currentTestResolved()) && !(expr))                        \
-        highraven::testing::sayWaitFailed(#expr, qt_test_i);
+        mirante::testing::sayWaitFailed(#expr, qt_test_i);

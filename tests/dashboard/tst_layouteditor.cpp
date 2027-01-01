@@ -2,12 +2,12 @@
 // (https://github.com/rrgmc/mirante-core), and adapted.
 // Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
 #include "FakePanels.h"
-#include "dashboard/DashboardStore.h"
-#include "dashboard/LayoutEditor.h"
-#include "dashboard/layout/CellFactory.h"
-#include "dashboard/layout/LayoutView.h"
-#include "dashboard/panels/PanelDialog.h"
-#include "look/ColorChooser.h"
+#include "mirante/dashboard/DashboardStore.h"
+#include "mirante/dashboard/LayoutEditor.h"
+#include "mirante/dashboard/layout/CellFactory.h"
+#include "mirante/dashboard/layout/LayoutView.h"
+#include "mirante/dashboard/panels/PanelDialog.h"
+#include "mirante/look/ColorChooser.h"
 #include "support/Wait.h"
 
 #include <QCheckBox>
@@ -18,7 +18,7 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 
-using namespace highraven;
+using namespace mirante;
 using Kind = LayoutNode::Kind;
 using Cell = LayoutEditor::CellCommand;
 using Tab = LayoutEditor::TabCommand;

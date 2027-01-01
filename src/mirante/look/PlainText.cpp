@@ -1,8 +1,8 @@
-#include "look/PlainText.h"
+#include "mirante/look/PlainText.h"
 
 #include <QTextDocument> // Qt::mightBeRichText()
 
-namespace highraven::dialogs
+namespace mirante
 {
 
 QString plainToolTip(const QString &text)
@@ -14,4 +14,4 @@ QString plainToolTip(const QString &text)
         .arg(text.toHtmlEscaped().replace(QLatin1Char('\n'), QLatin1String("<br>")));
 }
 
-} // namespace highraven::dialogs
+} // namespace mirante

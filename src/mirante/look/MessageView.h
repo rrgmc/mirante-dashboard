@@ -5,7 +5,7 @@
 
 class QVBoxLayout;
 
-namespace highraven
+namespace mirante
 {
 
 // An icon, a title and a few lines of text in the middle of an area with nothing else to show, with
@@ -34,4 +34,4 @@ private:
     QVBoxLayout *m_layout = nullptr;
 };
 
-} // namespace highraven
+} // namespace mirante

@@ -7,7 +7,7 @@
 #include <QPainter>
 #include <QPixmap>
 
-namespace highraven
+namespace mirante
 {
 
 // The base of icons that are painted in code. QIconEngine's own pixmap() and scaledPixmap() paint
@@ -38,4 +38,4 @@ public:
     }
 };
 
-} // namespace highraven
+} // namespace mirante

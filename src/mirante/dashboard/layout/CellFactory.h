@@ -3,13 +3,13 @@
 // Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
 #pragma once
 
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <optional>
 
 class QWidget;
 
-namespace highraven
+namespace mirante
 {
 
 // Makes the widgets that LayoutView places in cells. The app's factory makes panels from the
@@ -27,4 +27,4 @@ public:
     virtual void updateCell(QWidget * /*cell*/, const Panel & /*panel*/) {}
 };
 
-} // namespace highraven
+} // namespace mirante

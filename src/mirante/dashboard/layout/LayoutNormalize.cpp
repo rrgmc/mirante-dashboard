@@ -30,14 +30,14 @@
 // - A path that does not lead to a node of the input tree gives nullopt.
 // A node that is gone gives nullopt. The extra keys of a removed wrapper are dropped.
 
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <cmath>
 #include <cstddef>
 #include <optional>
 #include <utility>
 
-namespace highraven::layout
+namespace mirante::layout
 {
 
 namespace
@@ -271,4 +271,4 @@ LayoutNode normalize(const LayoutNode &tree, std::optional<NodePath> *track)
     return result;
 }
 
-} // namespace highraven::layout
+} // namespace mirante::layout

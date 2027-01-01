@@ -1,12 +1,12 @@
 #pragma once
 
-#include "dashboard/panels/PanelType.h"
+#include "mirante/dashboard/panels/PanelType.h"
 
 #include <map>
 #include <memory>
 #include <vector>
 
-namespace highraven
+namespace mirante
 {
 
 // The kinds of panel that this version has. Filled once at the start, and it outlives every window.
@@ -33,4 +33,4 @@ private:
     mutable std::map<QString, std::unique_ptr<PanelType>> m_unknown;
 };
 
-} // namespace highraven
+} // namespace mirante

@@ -5,7 +5,7 @@
 #include <QLabel>
 #include <QTest>
 
-using namespace highraven;
+using namespace mirante;
 
 class PanelRegistryTest : public QObject
 {
@@ -30,7 +30,7 @@ private slots:
 
     void unknownKeepsItsSettings()
     {
-        QGuiApplication::setApplicationDisplayName("High Raven"); // as the app does
+        QGuiApplication::setApplicationDisplayName("Test App"); // as the app does
         const PanelRegistry registry;
         const PanelType &type = registry.type("gamma");
         QCOMPARE(&type, &registry.type("gamma"));
@@ -44,7 +44,7 @@ private slots:
         auto *text = widget->findChild<QLabel *>("messageText");
         QVERIFY(text);
         QVERIFY2(
-            text->text().contains("This version of High Raven has no panel of the type \"gamma\"."),
+            text->text().contains("This version of Test App has no panel of the type \"gamma\"."),
             qPrintable(text->text()));
     }
 };

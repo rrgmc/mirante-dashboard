@@ -1,12 +1,12 @@
-#include "dashboard/PanelCellFactory.h"
+#include "mirante/dashboard/PanelCellFactory.h"
 
-#include "dashboard/DashboardDisplay.h"
-#include "dashboard/DashboardStore.h"
-#include "dashboard/PanelTypeList.h"
-#include "dashboard/layout/CellFrame.h"
-#include "dashboard/panels/PanelRegistry.h"
-#include "look/LineIcons.h"
-#include "look/MessageView.h"
+#include "mirante/dashboard/DashboardDisplay.h"
+#include "mirante/dashboard/DashboardStore.h"
+#include "mirante/dashboard/PanelTypeList.h"
+#include "mirante/dashboard/layout/CellFrame.h"
+#include "mirante/dashboard/panels/PanelRegistry.h"
+#include "mirante/look/LineIcons.h"
+#include "mirante/look/MessageView.h"
 
 #include <QLabel>
 #include <QPushButton>
@@ -16,7 +16,7 @@
 
 #include <utility>
 
-namespace highraven
+namespace mirante
 {
 
 PanelCellFactory::PanelCellFactory(DashboardStore &store, const PanelRegistry &registry,
@@ -193,4 +193,4 @@ void PanelCellFactory::fillEmptyCell(CellFrame *frame)
     connect(frame, &CellFrame::editModeChanged, body, showPage);
 }
 
-} // namespace highraven
+} // namespace mirante

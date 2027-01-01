@@ -2,12 +2,12 @@
 // (https://github.com/rrgmc/mirante-core), and adapted. Copyright (c) 2026 Rangel Reale, MIT
 // license: licenses/mirante-core.txt LayoutView on hand-made trees with a fake CellFactory:
 // building, the cell pool on updates, size and tab reports, detaching; and the CellFrame.
-#include "dashboard/layout/CellFactory.h"
-#include "dashboard/layout/CellFrame.h"
-#include "dashboard/layout/HeaderPill.h"
-#include "dashboard/layout/LayoutView.h"
-#include "dashboard/layout/TabCount.h"
-#include "look/LineIcons.h"
+#include "mirante/dashboard/layout/CellFactory.h"
+#include "mirante/dashboard/layout/CellFrame.h"
+#include "mirante/dashboard/layout/HeaderPill.h"
+#include "mirante/dashboard/layout/LayoutView.h"
+#include "mirante/dashboard/layout/TabCount.h"
+#include "mirante/look/LineIcons.h"
 #include "support/VirtualTime.h"
 #include "support/Wait.h"
 
@@ -28,8 +28,8 @@
 #include <memory>
 #include <utility>
 
-using namespace highraven;
-using namespace highraven::testing;
+using namespace mirante;
+using namespace mirante::testing;
 using namespace std::chrono_literals;
 
 namespace

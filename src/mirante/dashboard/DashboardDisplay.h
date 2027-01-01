@@ -3,7 +3,7 @@
 #include <QJsonObject>
 #include <QObject>
 
-namespace highraven
+namespace mirante
 {
 
 // What holds for every dashboard of the program at once, and is part of none: the filter around
@@ -38,4 +38,4 @@ private:
     bool m_showsHiddenTitleBars = true;
 };
 
-} // namespace highraven
+} // namespace mirante

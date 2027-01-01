@@ -1,6 +1,6 @@
-#include "look/MacLook.h"
+#include "mirante/look/MacLook.h"
 
-namespace highraven::desktop
+namespace mirante
 {
 
 bool macLook()
@@ -8,4 +8,4 @@ bool macLook()
     return true;
 }
 
-} // namespace highraven::desktop
+} // namespace mirante

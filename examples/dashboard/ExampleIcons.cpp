@@ -1,6 +1,6 @@
 #include "ExampleIcons.h"
 
-#include "look/LineIcons.h"
+#include "mirante/look/LineIcons.h"
 
 #include <QPainter>
 
@@ -12,7 +12,7 @@ namespace
 
 using Draw = void (*)(QPainter *painter);
 
-class ExampleIcon : public highraven::icons::LineIconEngine
+class ExampleIcon : public mirante::icons::LineIconEngine
 {
 public:
     explicit ExampleIcon(Draw draw) : m_draw(draw) {}
@@ -23,7 +23,7 @@ protected:
     void paintIn(QPainter &painter, const QRect &rect, const QColor &color,
                  const QColor & /*background*/) override
     {
-        highraven::icons::paintLines(painter, rect, color, m_draw);
+        mirante::icons::paintLines(painter, rect, color, m_draw);
     }
 
 private:
@@ -42,7 +42,7 @@ void drawNote(QPainter *painter)
 void drawList(QPainter *painter)
 {
     for (const qreal y : {4.0, 8.0, 12.0}) {
-        highraven::icons::dot(painter, QPointF(3.5, y), 1);
+        mirante::icons::dot(painter, QPointF(3.5, y), 1);
         painter->drawLine(QPointF(6.5, y), QPointF(13.5, y));
     }
 }

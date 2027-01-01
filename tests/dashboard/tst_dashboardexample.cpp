@@ -3,11 +3,11 @@
 #include "ExampleWindow.h"
 #include "ListPanel.h"
 #include "NotePanel.h"
-#include "dashboard/DashboardTabBar.h"
-#include "dashboard/EditBar.h"
-#include "dashboard/layout/CellFrame.h"
-#include "dashboard/layout/LayoutView.h"
-#include "dashboard/layout/TabCount.h"
+#include "mirante/dashboard/DashboardTabBar.h"
+#include "mirante/dashboard/EditBar.h"
+#include "mirante/dashboard/layout/CellFrame.h"
+#include "mirante/dashboard/layout/LayoutView.h"
+#include "mirante/dashboard/layout/TabCount.h"
 #include "support/Wait.h"
 
 #include <QAbstractButton>
@@ -20,7 +20,7 @@
 #include <QTabWidget>
 #include <QTemporaryDir>
 
-using namespace highraven;
+using namespace mirante;
 using example::ExampleDashboards;
 using example::ExampleWindow;
 using example::ListPanel;

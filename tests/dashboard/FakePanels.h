@@ -1,13 +1,13 @@
 #pragma once
 
-#include "dashboard/Dashboard.h"
-#include "dashboard/DashboardRules.h"
-#include "dashboard/layout/LayoutTree.h"
-#include "dashboard/panels/PanelRegistry.h"
+#include "mirante/dashboard/Dashboard.h"
+#include "mirante/dashboard/DashboardRules.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/panels/PanelRegistry.h"
 
 #include <QDir>
 
-namespace highraven
+namespace mirante
 {
 
 // A panel with one setting, "filter", for the tests of what is around panels.
@@ -130,4 +130,4 @@ inline LayoutNode splitOf(std::vector<LayoutNode> children, Qt::Orientation dir 
     return node;
 }
 
-} // namespace highraven
+} // namespace mirante

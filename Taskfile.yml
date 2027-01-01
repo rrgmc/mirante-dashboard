@@ -1,0 +1,60 @@
+# Common tasks. Install go-task from https://taskfile.dev and run `task --list`.
+# Each task uses the preset of the current system: `windows`, `macos` or `linux`.
+
+version: '3'
+
+vars:
+  PRESET: '{{if eq OS "windows"}}windows{{else if eq OS "darwin"}}macos{{else}}linux{{end}}'
+  JOBS: '{{.JOBS | default 8}}'
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  setup:
+    desc: Download the prebuilt Qt into $QT_ROOT or .qt/ (needs uv)
+    cmds:
+      - cmd: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1
+        platforms: [windows]
+      - cmd: sh scripts/setup.sh
+        platforms: [darwin, linux]
+
+  configure:
+    desc: Configure the build folder
+    deps: [setup]
+    cmds:
+      - cmake --preset {{.PRESET}}
+    status:
+      - test -f build/{{.PRESET}}/CMakeCache.txt
+
+  build:
+    desc: Build the libraries, the example and the tests
+    deps: [configure]
+    cmds:
+      - cmake --build --preset {{.PRESET}} -j {{.JOBS}}
+
+  test:
+    desc: Build and run the tests, with an app that fetches the library
+    deps: [build]
+    cmds:
+      - ctest --preset {{.PRESET}} -j {{.JOBS}}
+
+  example:
+    desc: 'Build and start the example, its dashboards in the build folder'
+    deps: [build]
+    cmds:
+      - '"{{.ROOT_DIR}}/build/{{.PRESET}}/bin/Release/mirante_dashboard_example" "{{.ROOT_DIR}}/build/{{.PRESET}}/example"'
+
+  gcc-check:
+    desc: 'On a Mac, find compile errors that only Linux and Windows report, in what changed (all files: task gcc-check -- --all)'
+    platforms: [darwin]
+    deps: [build]
+    cmds:
+      - python3 scripts/gcc-check.py --jobs {{.JOBS}} {{.CLI_ARGS}}
+
+  format:
+    desc: Format the C++ code (needs uv)
+    cmds:
+      - 'uvx --from clang-format==21.1.8 clang-format -i $(git ls-files -co --exclude-standard "*.cpp" "*.h")'

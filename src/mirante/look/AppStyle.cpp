@@ -1,11 +1,11 @@
 // Copied from src/ui/AppStyle.cpp of mirante-core (https://github.com/rrgmc/mirante-core), and
 // adapted. Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "look/AppStyle.h"
+#include "mirante/look/AppStyle.h"
 
-#include "look/ColorDot.h"
-#include "look/FrameColor.h"
-#include "look/MacLook.h"
-#include "look/TabWheel.h"
+#include "mirante/look/ColorDot.h"
+#include "mirante/look/FrameColor.h"
+#include "mirante/look/MacLook.h"
+#include "mirante/look/TabWheel.h"
 
 #include <QAbstractButton>
 #include <QApplication>
@@ -27,7 +27,7 @@
 
 #include <algorithm>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -91,7 +91,7 @@ void fillRounded(QPainter *painter, const QRectF &rect, const QColor &color, qre
     painter->restore();
 }
 
-constexpr char raisedProperty[] = "highravenRaised";
+constexpr char raisedProperty[] = "miranteRaised";
 constexpr int raisedIndent = 4;
 
 bool isRaised(const QWidget *widget)
@@ -99,9 +99,9 @@ bool isRaised(const QWidget *widget)
     return widget && widget->property(raisedProperty).toBool();
 }
 
-constexpr int trackGap = 4;                              // between a track and a panel below it
-constexpr char trackProperty[] = "highravenTabTrack";    // on a bar
-constexpr char formTabsProperty[] = "highravenFormTabs"; // on a tab widget: its margin
+constexpr int trackGap = 4;                            // between a track and a panel below it
+constexpr char trackProperty[] = "miranteTabTrack";    // on a bar
+constexpr char formTabsProperty[] = "miranteFormTabs"; // on a tab widget: its margin
 
 bool hasTrack(const QWidget *bar)
 {
@@ -365,7 +365,7 @@ void AppStyle::drawControl(ControlElement element, const QStyleOption *option, Q
                                      painter->device()->devicePixelRatioF(), button->palette);
         // The macOS style sets the text off with a shadow for the system's light or dark mode.
         static const QCommonStyle plain;
-        if (desktop::macLook())
+        if (macLook())
             plain.drawControl(element, &label, painter, widget);
         else
             QProxyStyle::drawControl(element, &label, painter, widget);
@@ -397,7 +397,7 @@ void AppStyle::drawPrimitive(PrimitiveElement element, const QStyleOption *optio
         if (!framecolor::isFramed(widget))
             break;
         fillRounded(painter, option->rect, option->palette.color(QPalette::Base));
-        if ((option->state & State_HasFocus) && !desktop::macLook()) { // macOS draws a ring itself
+        if ((option->state & State_HasFocus) && !macLook()) { // macOS draws a ring itself
             painter->save();
             painter->setRenderHint(QPainter::Antialiasing);
             painter->setPen(QPen(option->palette.color(QPalette::Active, QPalette::WindowText), 1));
@@ -562,7 +562,7 @@ int AppStyle::pixelMetric(PixelMetric metric, const QStyleOption *option,
 {
     switch (metric) {
     case PM_ToolBarItemSpacing: // the borders of raised buttons apart
-        return desktop::macLook() ? QProxyStyle::pixelMetric(metric, option, widget) : 4;
+        return macLook() ? QProxyStyle::pixelMetric(metric, option, widget) : 4;
     case PM_TabBarTabOverlap:
         return 0;
     case PM_TabBarTabHSpace:
@@ -639,4 +639,4 @@ bool AppStyle::eventFilter(QObject *watched, QEvent *event)
     return QProxyStyle::eventFilter(watched, event);
 }
 
-} // namespace highraven
+} // namespace mirante

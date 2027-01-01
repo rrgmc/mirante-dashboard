@@ -7,7 +7,7 @@
 
 #include <memory>
 
-namespace highraven
+namespace mirante
 {
 
 class CellFrame;
@@ -83,4 +83,4 @@ private:
     QColor m_frameColor;
 };
 
-} // namespace highraven
+} // namespace mirante

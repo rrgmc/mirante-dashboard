@@ -1,12 +1,12 @@
-#include "dashboard/EditBar.h"
+#include "mirante/dashboard/EditBar.h"
 
-#include "look/Colors.h"
+#include "mirante/look/Colors.h"
 
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPainter>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -57,4 +57,4 @@ void EditBar::paintEvent(QPaintEvent * /*event*/)
     painter.fillRect(QRect(0, height() - 2, width(), 2), accent);
 }
 
-} // namespace highraven
+} // namespace mirante

@@ -12,7 +12,7 @@
 #include <optional>
 #include <vector>
 
-namespace highraven
+namespace mirante
 {
 
 // The panel of a cell, as it is saved. It belongs to its cell: a copy is another panel with an ID
@@ -81,7 +81,7 @@ struct EditResult {
     NodePath path;
 };
 
-// JSON conversion (docs/design.md, "Storage"). Implemented in LayoutTreeJson.cpp.
+// JSON conversion (docs/format.md). Implemented in LayoutTreeJson.cpp.
 Panel panelFromJson(const QJsonObject &json);
 QJsonObject panelToJson(const Panel &panel);
 LayoutNode layoutFromJson(const QJsonObject &json);
@@ -147,6 +147,6 @@ LayoutNode normalize(const LayoutNode &tree, std::optional<NodePath> *track = nu
 
 } // namespace layout
 
-} // namespace highraven
+} // namespace mirante
 
-Q_DECLARE_METATYPE(highraven::LayoutNode)
+Q_DECLARE_METATYPE(mirante::LayoutNode)

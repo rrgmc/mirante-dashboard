@@ -1,10 +1,10 @@
 #pragma once
 
-#include "dashboard/panels/PanelLook.h"
+#include "mirante/dashboard/panels/PanelLook.h"
 
 #include <QDialog>
 
-namespace highraven
+namespace mirante
 {
 
 class PanelLookForm;
@@ -25,4 +25,4 @@ private:
     PanelLookForm *m_form = nullptr;
 };
 
-} // namespace highraven
+} // namespace mirante

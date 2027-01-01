@@ -4,7 +4,7 @@
 
 class QTabBar;
 
-namespace highraven
+namespace mirante
 {
 
 // The pill with a number at the end of a tab: how many items the list in it has. The mouse goes
@@ -31,4 +31,4 @@ private:
     int m_count;
 };
 
-} // namespace highraven
+} // namespace mirante

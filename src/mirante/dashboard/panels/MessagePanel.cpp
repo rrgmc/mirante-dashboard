@@ -1,10 +1,10 @@
-#include "dashboard/panels/MessagePanel.h"
+#include "mirante/dashboard/panels/MessagePanel.h"
 
-#include "look/MessageView.h"
+#include "mirante/look/MessageView.h"
 
 #include <QVBoxLayout>
 
-namespace highraven
+namespace mirante
 {
 
 MessagePanel::MessagePanel(const QIcon &icon, const QString &title, const QString &text,
@@ -16,4 +16,4 @@ MessagePanel::MessagePanel(const QIcon &icon, const QString &title, const QStrin
     layout->addWidget(new MessageView(icon, title, text, this));
 }
 
-} // namespace highraven
+} // namespace mirante

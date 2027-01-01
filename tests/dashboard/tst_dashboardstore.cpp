@@ -1,6 +1,6 @@
 // The dashboards and their files: reading, writing, order, undo, and what a file may hold.
 #include "FakePanels.h"
-#include "dashboard/DashboardStore.h"
+#include "mirante/dashboard/DashboardStore.h"
 #include "support/Wait.h"
 
 #include <QDir>
@@ -11,7 +11,7 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 
-using namespace highraven;
+using namespace mirante;
 
 namespace
 {
@@ -147,7 +147,7 @@ private slots:
 
     void leavesBadFilesAlone()
     {
-        QGuiApplication::setApplicationDisplayName("High Raven"); // as the app does
+        QGuiApplication::setApplicationDisplayName("Test App"); // as the app does
         QVERIFY(QDir().mkpath(folder));
         const QMap<QString, QByteArray> files{
             {"broken.json", "{\"version\":1,"},
@@ -163,7 +163,7 @@ private slots:
             QVERIFY(store.dashboards().empty());
             QCOMPARE(store.unreadable().size(), files.size());
             QVERIFY2(
-                store.unreadable().contains("newer.json: A newer version of High Raven made it."),
+                store.unreadable().contains("newer.json: A newer version of Test App made it."),
                 qPrintable(store.unreadable().join('\n')));
             Dashboard taken = dashboard("New");
             taken.id = "broken"; // must not land on the file

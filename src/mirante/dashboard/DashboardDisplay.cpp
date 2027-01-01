@@ -1,6 +1,6 @@
-#include "dashboard/DashboardDisplay.h"
+#include "mirante/dashboard/DashboardDisplay.h"
 
-namespace highraven
+namespace mirante
 {
 
 void DashboardDisplay::setQuickFilter(const QJsonObject &filter)
@@ -27,4 +27,4 @@ void DashboardDisplay::setShowsHiddenTitleBars(bool shows)
     emit showsHiddenTitleBarsChanged();
 }
 
-} // namespace highraven
+} // namespace mirante

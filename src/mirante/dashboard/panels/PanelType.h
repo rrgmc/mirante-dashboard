@@ -1,6 +1,6 @@
 #pragma once
 
-#include "dashboard/panels/PanelLook.h"
+#include "mirante/dashboard/panels/PanelLook.h"
 
 #include <QIcon>
 #include <QJsonObject>
@@ -13,7 +13,7 @@
 
 class QMenu;
 
-namespace highraven
+namespace mirante
 {
 
 // What every panel is made of: a PanelType, one for each kind, and a PanelWidget, one for each cell
@@ -150,4 +150,4 @@ public:
     virtual PanelWidget *createWidget(QWidget *parent) const = 0;
 };
 
-} // namespace highraven
+} // namespace mirante

@@ -2,11 +2,11 @@
 // (https://github.com/rrgmc/mirante-core), and adapted. Copyright (c) 2026 Rangel Reale, MIT
 // license: licenses/mirante-core.txt Tests the layout tree edit operations and sameShape, on raw
 // (not normalized) output.
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <QTest>
 
-using namespace highraven;
+using namespace mirante;
 using Kind = LayoutNode::Kind;
 
 namespace

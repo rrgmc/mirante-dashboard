@@ -1,9 +1,5 @@
 #include "support/TestLimits.h"
 
-#include "support/TestGuard.h"
-
-#include <QHash>
-#include <QMutex>
 #include <QTest>
 
 #include <algorithm>
@@ -11,9 +7,8 @@
 #include <cstdio>
 #include <cstdlib>
 #include <thread>
-#include <utility>
 
-namespace highraven::testing
+namespace mirante::testing
 {
 
 namespace
@@ -27,7 +22,7 @@ struct Limits {
     double scale = 1;
     // ctest's limit, or zero when none was given: the test then runs as long as it takes.
     std::chrono::seconds limit{0};
-    // Before ctest's limit: when the waits end, and when the test ends what it started and exits.
+    // Before ctest's limit: when the waits end, and when the test exits.
     milliseconds waitsEnd{0};
     milliseconds lastWord{0};
 };
@@ -37,14 +32,13 @@ const Limits &limits()
     static const Limits read = [] {
         Limits limits;
         bool ok = false;
-        const double scale = qEnvironmentVariable("HIGHRAVEN_TEST_TIME_SCALE").toDouble(&ok);
+        const double scale = qEnvironmentVariable("MIRANTE_TEST_TIME_SCALE").toDouble(&ok);
         if (ok && scale > 0)
             limits.scale = scale;
-        const int seconds = qEnvironmentVariableIntValue("HIGHRAVEN_TEST_LIMIT", &ok);
+        const int seconds = qEnvironmentVariableIntValue("MIRANTE_TEST_LIMIT", &ok);
         if (ok && seconds > 0) {
             limits.limit = std::chrono::seconds(seconds);
-            // Time to fail what is left, and to stop what the test started. A quarter of the whole
-            // at most, for a short limit.
+            // Time to fail what is left. A quarter of the whole at most, for a short limit.
             const auto scaledBy = [&limits](milliseconds time) {
                 return milliseconds(
                     static_cast<qint64>(static_cast<double>(time.count()) * limits.scale));
@@ -64,37 +58,14 @@ std::chrono::steady_clock::time_point processStart()
     return start;
 }
 
-// The programs to end with the test, never deleted: the watch may need them as the process exits.
-struct Programs {
-    QMutex mutex;
-    QHash<qint64, quintptr> held;
-};
-
-Programs &programs()
-{
-    static auto *const all = new Programs;
-    return *all;
-}
-
-// Just before ctest's limit: says where the test was, ends the programs that it started and exits.
+// Just before ctest's limit: says where the test was and exits.
 [[noreturn]] void runOutOfTime()
 {
     const char *function = QTest::currentTestFunction(); // read while the test runs on
-    qsizetype count = 0;
-    {
-        Programs &all = programs();
-        const QMutexLocker lock(&all.mutex);
-        count = all.held.size();
-        for (const quintptr process : std::as_const(all.held))
-            held::end(process);
-    }
     std::fflush(stdout);
-    std::fprintf(
-        stderr,
-        "\nOut of time%s%s: ctest's limit of %lld s comes next. Ended %lld programs that the "
-        "test started.\n",
-        function ? " in " : "", function ? function : "",
-        static_cast<long long>(limits().limit.count()), static_cast<long long>(count));
+    std::fprintf(stderr, "\nOut of time%s%s: ctest's limit of %lld s comes next.\n",
+                 function ? " in " : "", function ? function : "",
+                 static_cast<long long>(limits().limit.count()));
     std::fflush(stderr);
     std::_Exit(3);
 }
@@ -103,10 +74,6 @@ Programs &programs()
 [[maybe_unused]] const bool kStarted = [] {
     processStart();
     if (limits().limit.count() > 0) {
-        // The limit is this process's alone. A child that is a test program too would start a watch
-        // of its own, and on Windows a program that exits while a thread is still starting can lose
-        // what its stdout has buffered (docs/platforms.md).
-        qunsetenv("HIGHRAVEN_TEST_LIMIT");
         startWatch([] {
             std::this_thread::sleep_until(processStart() + limits().lastWord);
             runOutOfTime();
@@ -169,26 +136,4 @@ void sayWaitFailed(const char *what, milliseconds waited)
     }
 }
 
-void endWithTheTest(qint64 processId)
-{
-    if (processId <= 0)
-        return;
-    guardProgram(processId);
-    Programs &all = programs();
-    const QMutexLocker lock(&all.mutex);
-    if (!all.held.contains(processId))
-        all.held.insert(processId, held::hold(processId));
-}
-
-void forgetProgram(qint64 processId)
-{
-    Programs &all = programs();
-    const QMutexLocker lock(&all.mutex);
-    const auto it = all.held.constFind(processId);
-    if (it == all.held.cend())
-        return;
-    held::release(*it);
-    all.held.erase(it);
-}
-
-} // namespace highraven::testing
+} // namespace mirante::testing

@@ -1,11 +1,11 @@
-#include "look/PopupFrame.h"
+#include "mirante/look/PopupFrame.h"
 
-#include "look/Colors.h"
+#include "mirante/look/Colors.h"
 
 #include <QPainter>
 #include <QScreen>
 
-namespace highraven
+namespace mirante
 {
 
 PopupFrame::PopupFrame(QWidget *parent) : QWidget(parent, Qt::Popup) {}
@@ -39,4 +39,4 @@ void PopupFrame::paintEvent(QPaintEvent * /*event*/)
     painter.drawRect(rect().adjusted(0, 0, -1, -1));
 }
 
-} // namespace highraven
+} // namespace mirante

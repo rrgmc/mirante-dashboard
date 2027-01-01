@@ -1,11 +1,11 @@
 #pragma once
 
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <QHash>
 #include <QString>
 
-namespace highraven
+namespace mirante
 {
 
 struct Dashboard;
@@ -28,4 +28,4 @@ public:
     virtual void changeIds(Panel &panel, const QHash<QString, QString> &given) const = 0;
 };
 
-} // namespace highraven
+} // namespace mirante

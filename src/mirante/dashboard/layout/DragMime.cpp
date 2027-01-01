@@ -1,14 +1,14 @@
 // Copied from src/layout/DragMime.cpp of mirante-core (https://github.com/rrgmc/mirante-core), and
 // adapted.
 // Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "dashboard/layout/DragMime.h"
+#include "mirante/dashboard/layout/DragMime.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMimeData>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -64,4 +64,4 @@ std::optional<DragPayload> dragPayload(const QMimeData *mime)
     return DragPayload{QString(), source};
 }
 
-} // namespace highraven
+} // namespace mirante

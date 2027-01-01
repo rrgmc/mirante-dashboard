@@ -1,13 +1,13 @@
 // One dashboard on screen: its panels live as long as they are shown, whatever is edited.
 #include "FakePanels.h"
-#include "dashboard/DashboardDisplay.h"
-#include "dashboard/DashboardPage.h"
-#include "dashboard/DashboardStore.h"
-#include "dashboard/LayoutEditor.h"
-#include "dashboard/PanelTypeList.h"
-#include "dashboard/layout/CellFrame.h"
-#include "dashboard/layout/LayoutView.h"
-#include "dashboard/layout/LockState.h"
+#include "mirante/dashboard/DashboardDisplay.h"
+#include "mirante/dashboard/DashboardPage.h"
+#include "mirante/dashboard/DashboardStore.h"
+#include "mirante/dashboard/LayoutEditor.h"
+#include "mirante/dashboard/PanelTypeList.h"
+#include "mirante/dashboard/layout/CellFrame.h"
+#include "mirante/dashboard/layout/LayoutView.h"
+#include "mirante/dashboard/layout/LockState.h"
 #include "support/Wait.h"
 
 #include <QApplication>
@@ -26,7 +26,7 @@
 #include <QTimer>
 #include <QToolButton>
 
-using namespace highraven;
+using namespace mirante;
 
 class DashboardPageTest : public QObject
 {

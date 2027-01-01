@@ -1,13 +1,13 @@
-#include "look/Card.h"
+#include "mirante/look/Card.h"
 
-#include "look/Colors.h"
+#include "mirante/look/Colors.h"
 
 #include <QLabel>
 #include <QPainter>
 #include <QResizeEvent>
 #include <QVBoxLayout>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -122,4 +122,4 @@ void CardForm::resizeEvent(QResizeEvent *event)
         row->setDirection(wanted);
 }
 
-} // namespace highraven
+} // namespace mirante

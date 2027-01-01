@@ -3,7 +3,7 @@
 // license: licenses/mirante-core.txt
 #pragma once
 
-#include "dashboard/layout/DropOverlay.h"
+#include "mirante/dashboard/layout/DropOverlay.h"
 
 #include <QRect>
 
@@ -11,7 +11,7 @@
 
 class QPoint;
 
-namespace highraven
+namespace mirante
 {
 
 class LayoutView;
@@ -30,4 +30,4 @@ struct DropHit {
 // not count. Implemented in DropOverlay.cpp.
 std::optional<DropHit> dropHitAt(const LayoutView *view, const QPoint &pos, bool replace = false);
 
-} // namespace highraven
+} // namespace mirante

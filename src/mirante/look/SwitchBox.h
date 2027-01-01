@@ -2,7 +2,7 @@
 
 #include <QCheckBox>
 
-namespace highraven
+namespace mirante
 {
 
 // A check box drawn as a switch: its text on the left, and the switch at the right end. A click
@@ -22,4 +22,4 @@ protected:
     void paintEvent(QPaintEvent *event) override;
 };
 
-} // namespace highraven
+} // namespace mirante

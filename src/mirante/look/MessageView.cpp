@@ -1,6 +1,6 @@
-#include "look/MessageView.h"
+#include "mirante/look/MessageView.h"
 
-#include "look/FrameColor.h"
+#include "mirante/look/FrameColor.h"
 
 #include <QLabel>
 #include <QPainter>
@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -108,4 +108,4 @@ void MessageView::fit()
                           columnHeight);
 }
 
-} // namespace highraven
+} // namespace mirante

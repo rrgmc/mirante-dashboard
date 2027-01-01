@@ -1,14 +1,14 @@
-#include "dashboard/DashboardDialog.h"
+#include "mirante/dashboard/DashboardDialog.h"
 
-#include "dashboard/DashboardStore.h"
-#include "look/ColorChooser.h"
+#include "mirante/dashboard/DashboardStore.h"
+#include "mirante/look/ColorChooser.h"
 
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QLineEdit>
 #include <QPushButton>
 
-namespace highraven
+namespace mirante
 {
 
 DashboardDialog::DashboardDialog(const QString &name, const QString &color, QWidget *parent)
@@ -60,4 +60,4 @@ void DashboardDialog::edit(DashboardStore &store, const QString &dashboard, QWid
         store.setDetails(dashboard, dialog.name(), dialog.color());
 }
 
-} // namespace highraven
+} // namespace mirante

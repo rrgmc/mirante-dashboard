@@ -5,7 +5,7 @@
 class QTabBar;
 class QTabWidget;
 
-namespace highraven
+namespace mirante
 {
 
 // A button at the end of a row of tabs that lists all of them. It shows only while they do not all
@@ -35,4 +35,4 @@ private:
     bool m_willLook = false;
 };
 
-} // namespace highraven
+} // namespace mirante

@@ -9,7 +9,7 @@
 class QButtonGroup;
 class QToolButton;
 
-namespace highraven
+namespace mirante
 {
 
 // A row of colors to choose one from, with "None" and any other color.
@@ -46,4 +46,4 @@ private:
     QToolButton *m_custom = nullptr; // one that is not in the row; hidden without one
 };
 
-} // namespace highraven
+} // namespace mirante

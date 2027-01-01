@@ -1,6 +1,6 @@
-#include "dashboard/Dashboard.h"
+#include "mirante/dashboard/Dashboard.h"
 
-#include "dashboard/DashboardRules.h"
+#include "mirante/dashboard/DashboardRules.h"
 
 #include <QColor>
 #include <QCoreApplication>
@@ -12,7 +12,7 @@
 
 #include <utility>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -118,4 +118,4 @@ Dashboard withNewIds(Dashboard dashboard, const DashboardRules &rules)
     return dashboard;
 }
 
-} // namespace highraven
+} // namespace mirante

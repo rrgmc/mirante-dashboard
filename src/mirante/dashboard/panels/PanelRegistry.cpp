@@ -1,10 +1,10 @@
-#include "dashboard/panels/PanelRegistry.h"
+#include "mirante/dashboard/panels/PanelRegistry.h"
 
-#include "dashboard/panels/UnknownPanel.h"
+#include "mirante/dashboard/panels/UnknownPanel.h"
 
 #include <algorithm>
 
-namespace highraven
+namespace mirante
 {
 
 PanelRegistry::PanelRegistry() = default;
@@ -44,4 +44,4 @@ const PanelType &PanelRegistry::type(const QString &id) const
     return *unknown;
 }
 
-} // namespace highraven
+} // namespace mirante

@@ -1,7 +1,7 @@
-#include "dashboard/PanelTypeList.h"
+#include "mirante/dashboard/PanelTypeList.h"
 
-#include "dashboard/panels/PanelRegistry.h"
-#include "look/Colors.h"
+#include "mirante/dashboard/panels/PanelRegistry.h"
+#include "mirante/look/Colors.h"
 
 #include <QAbstractButton>
 #include <QApplication>
@@ -11,7 +11,7 @@
 
 #include <functional>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -154,4 +154,4 @@ void PanelTypePopup::showUnder(const QWidget *button)
         first->setFocus(Qt::PopupFocusReason);
 }
 
-} // namespace highraven
+} // namespace mirante

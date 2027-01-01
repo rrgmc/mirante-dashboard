@@ -3,7 +3,7 @@
 #include <QColor>
 #include <QIcon>
 
-namespace highraven::icons
+namespace mirante::icons
 {
 
 // A filled dot, for a category or a dashboard's tab. An invalid color gives a null icon. Its
@@ -14,4 +14,4 @@ QIcon colorDot(const QColor &color);
 QIcon outlinedColorDot(const QColor &color);
 bool isColorDot(const QIcon &icon);
 
-} // namespace highraven::icons
+} // namespace mirante::icons

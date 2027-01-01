@@ -1,18 +1,18 @@
 #pragma once
 
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <QJsonObject>
 #include <QString>
 
 #include <optional>
 
-namespace highraven
+namespace mirante
 {
 
 class DashboardRules;
 
-// One dashboard, as its file holds it (docs/design.md, "Storage"). Whether its tab is open, and
+// One dashboard, as its file holds it (docs/format.md). Whether its tab is open, and
 // where its window is, are not part of it: an app that wants to keep them does so itself.
 struct Dashboard {
     QString id;
@@ -42,4 +42,4 @@ std::optional<Dashboard> dashboardFromJson(const QByteArray &json, const Dashboa
 // The same dashboard with new IDs for it and for every panel, as importing makes it.
 Dashboard withNewIds(Dashboard dashboard, const DashboardRules &rules);
 
-} // namespace highraven
+} // namespace mirante

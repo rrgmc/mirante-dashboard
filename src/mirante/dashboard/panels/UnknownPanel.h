@@ -1,8 +1,8 @@
 #pragma once
 
-#include "dashboard/panels/PanelType.h"
+#include "mirante/dashboard/panels/PanelType.h"
 
-namespace highraven
+namespace mirante
 {
 
 // Stands for a type that this version does not have, from a dashboard made by a newer one. Its
@@ -22,4 +22,4 @@ private:
     QString m_id;
 };
 
-} // namespace highraven
+} // namespace mirante

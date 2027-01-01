@@ -1,4 +1,4 @@
-#include "look/LineIcons.h"
+#include "mirante/look/LineIcons.h"
 
 #include <QGuiApplication>
 #include <QPainter>
@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace highraven::icons
+namespace mirante::icons
 {
 
 namespace
@@ -115,4 +115,4 @@ void LineIconEngine::paint(QPainter *painter, const QRect &rect, QIcon::Mode mod
     paintIn(*painter, rect, color, QGuiApplication::palette().color(group, QPalette::Window));
 }
 
-} // namespace highraven::icons
+} // namespace mirante::icons

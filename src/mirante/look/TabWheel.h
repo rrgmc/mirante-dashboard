@@ -5,7 +5,7 @@
 class QTabBar;
 class QWheelEvent;
 
-namespace highraven
+namespace mirante
 {
 
 // The mouse wheel and a touchpad scroll the tabs of a bar that do not all fit, one tab for each
@@ -30,4 +30,4 @@ private:
     int m_rest = 0; // of a notch: a touchpad sends many small movements
 };
 
-} // namespace highraven
+} // namespace mirante

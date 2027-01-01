@@ -2,7 +2,7 @@
 // adapted. Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
 #pragma once
 
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <QColor>
 #include <QWidget>
@@ -11,7 +11,7 @@
 #include <optional>
 #include <vector>
 
-namespace highraven
+namespace mirante
 {
 
 class CellFactory;
@@ -61,15 +61,15 @@ public:
 signals:
     // The user resized a split or changed a tab. Sizes are reported 300 ms
     // after the last splitter move.
-    void treeEdited(const highraven::LayoutNode &tree);
+    void treeEdited(const mirante::LayoutNode &tree);
 
-    void cellMenuRequested(const highraven::NodePath &path, const QPoint &globalPos);
-    void tabMenuRequested(const highraven::NodePath &tabsPath, int index, const QPoint &globalPos);
+    void cellMenuRequested(const mirante::NodePath &path, const QPoint &globalPos);
+    void tabMenuRequested(const mirante::NodePath &tabsPath, int index, const QPoint &globalPos);
     // The + button of a tab group, shown in edit mode, was clicked.
-    void tabAddRequested(const highraven::NodePath &tabsPath);
+    void tabAddRequested(const mirante::NodePath &tabsPath);
     // A drag of a node started in edit mode: a cell by its header, a tab by
     // its tab, or a whole tab group by the empty part of its tab bar.
-    void cellDragStarted(const highraven::NodePath &path);
+    void cellDragStarted(const mirante::NodePath &path);
     // A drag of a node or of a new panel came over the view while edit mode is off. If it is
     // turned on now, the drag goes on as if it had been on.
     void draggedOverLocked();
@@ -83,4 +83,4 @@ private:
     std::unique_ptr<Private> d;
 };
 
-} // namespace highraven
+} // namespace mirante

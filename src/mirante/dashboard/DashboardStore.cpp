@@ -1,4 +1,4 @@
-#include "dashboard/DashboardStore.h"
+#include "mirante/dashboard/DashboardStore.h"
 
 #include <QDir>
 #include <QFile>
@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -358,4 +358,4 @@ bool DashboardStore::flush()
     return ok;
 }
 
-} // namespace highraven
+} // namespace mirante

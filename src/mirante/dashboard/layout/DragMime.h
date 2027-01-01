@@ -3,17 +3,17 @@
 // Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
 #pragma once
 
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <memory>
 #include <optional>
 
 class QMimeData;
 
-namespace highraven
+namespace mirante
 {
 
-inline constexpr char dragMimeType[] = "application/x-highraven-panel";
+inline constexpr char dragMimeType[] = "application/x-mirante-panel";
 
 // The node that is being moved.
 struct DragSource {
@@ -40,4 +40,4 @@ std::unique_ptr<QMimeData> dragMimeData(const DragPayload &payload);
 // Returns nullopt if the data does not hold a valid payload.
 std::optional<DragPayload> dragPayload(const QMimeData *mime);
 
-} // namespace highraven
+} // namespace mirante

@@ -2,7 +2,7 @@
 
 #include <QWidget>
 
-namespace highraven
+namespace mirante
 {
 
 // A window that opens under a button and closes at a click outside of it, with a thin edge. What is
@@ -24,4 +24,4 @@ protected:
     void paintEvent(QPaintEvent *event) override;
 };
 
-} // namespace highraven
+} // namespace mirante

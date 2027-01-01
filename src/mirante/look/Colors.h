@@ -3,7 +3,7 @@
 #include <QColor>
 #include <QPalette>
 
-namespace highraven::colors
+namespace mirante::colors
 {
 
 // amount of b in a, from 0 to 1.
@@ -26,4 +26,4 @@ inline bool isDark(const QPalette &palette)
     return palette.color(QPalette::Window).lightness() < 128;
 }
 
-} // namespace highraven::colors
+} // namespace mirante::colors

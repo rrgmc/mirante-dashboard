@@ -7,7 +7,7 @@
 
 class QMenu;
 
-namespace highraven
+namespace mirante
 {
 
 struct Dashboard;
@@ -77,4 +77,4 @@ private:
     int m_separatorAt = -1; // the tab right of the line, as last laid out
 };
 
-} // namespace highraven
+} // namespace mirante

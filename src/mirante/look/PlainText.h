@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace highraven::dialogs
+namespace mirante
 {
 
 // For a tooltip with a name, a title or an error in it: those can come from elsewhere. Qt takes
@@ -10,4 +10,4 @@ namespace highraven::dialogs
 // of an <img>. Shows the same characters. What Qt takes as it is comes back unchanged.
 QString plainToolTip(const QString &text);
 
-} // namespace highraven::dialogs
+} // namespace mirante

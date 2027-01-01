@@ -7,7 +7,7 @@ class QBoxLayout;
 class QLabel;
 class QVBoxLayout;
 
-namespace highraven
+namespace mirante
 {
 
 // A rounded surface that stands out from the window, for what belongs together.
@@ -69,4 +69,4 @@ private:
     QList<QBoxLayout *> m_rows; // those with a name
 };
 
-} // namespace highraven
+} // namespace mirante

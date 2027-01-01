@@ -3,16 +3,16 @@
 // Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
 #pragma once
 
-#include "dashboard/layout/DragMime.h"
-#include "dashboard/layout/DropOverlay.h"
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/DragMime.h"
+#include "mirante/dashboard/layout/DropOverlay.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <QObject>
 
 #include <functional>
 #include <memory>
 
-namespace highraven
+namespace mirante
 {
 
 class DashboardStore;
@@ -85,4 +85,4 @@ private:
     std::unique_ptr<Private> d;
 };
 
-} // namespace highraven
+} // namespace mirante

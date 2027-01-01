@@ -1,5 +1,5 @@
 // After TabStrip::wheelEvent of mirantepages and TabWidget::scrollTabBar of ecapplog, both mine.
-#include "look/TabWheel.h"
+#include "mirante/look/TabWheel.h"
 
 #include <QTabBar>
 #include <QToolButton>
@@ -7,7 +7,7 @@
 
 #include <cstdlib>
 
-namespace highraven
+namespace mirante
 {
 
 using namespace Qt::StringLiterals;
@@ -62,4 +62,4 @@ void TabWheel::turn(const QWheelEvent &event)
     }
 }
 
-} // namespace highraven
+} // namespace mirante

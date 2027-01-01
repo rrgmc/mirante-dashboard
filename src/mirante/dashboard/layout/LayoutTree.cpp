@@ -1,12 +1,12 @@
 // Copied from src/core/LayoutTree.cpp of mirante-core (https://github.com/rrgmc/mirante-core), and
 // adapted. Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <algorithm>
 #include <cstddef>
 #include <utility>
 
-namespace highraven::layout
+namespace mirante::layout
 {
 
 namespace
@@ -475,4 +475,4 @@ bool sameLayout(const LayoutNode &a, const LayoutNode &b)
     return sameShape(a, b) && sameDetails(a, b);
 }
 
-} // namespace highraven::layout
+} // namespace mirante::layout

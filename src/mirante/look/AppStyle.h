@@ -9,7 +9,7 @@ class QTabBar;
 class QTabWidget;
 class QToolButton;
 
-namespace highraven
+namespace mirante
 {
 
 // The application style: the platform style, with flat tool buttons and tabs.
@@ -76,4 +76,4 @@ protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 };
 
-} // namespace highraven
+} // namespace mirante

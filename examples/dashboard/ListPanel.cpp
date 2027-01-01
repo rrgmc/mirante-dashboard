@@ -45,7 +45,7 @@ QJsonObject ListPanelType::defaultSettings() const
     return {{entriesKey, QJsonArray{QCoreApplication::translate("ListPanelType", "First entry")}}};
 }
 
-highraven::PanelWidget *ListPanelType::createWidget(QWidget *parent) const
+mirante::PanelWidget *ListPanelType::createWidget(QWidget *parent) const
 {
     return new ListPanel(parent);
 }

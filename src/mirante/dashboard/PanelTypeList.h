@@ -1,10 +1,10 @@
 #pragma once
 
-#include "look/PopupFrame.h"
+#include "mirante/look/PopupFrame.h"
 
 #include <QWidget>
 
-namespace highraven
+namespace mirante
 {
 
 class PanelRegistry;
@@ -40,4 +40,4 @@ signals:
     void dragStarted(const QString &type);
 };
 
-} // namespace highraven
+} // namespace mirante

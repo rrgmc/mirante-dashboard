@@ -4,7 +4,7 @@
 
 class QHBoxLayout;
 
-namespace highraven
+namespace mirante
 {
 
 // The bar above a dashboard whose layout is being edited, in the accent color, so that nobody
@@ -26,4 +26,4 @@ private:
     QHBoxLayout *m_row = nullptr;
 };
 
-} // namespace highraven
+} // namespace mirante

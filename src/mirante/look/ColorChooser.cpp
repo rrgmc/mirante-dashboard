@@ -1,16 +1,16 @@
 // Copied from src/ui/ColourChooser.cpp of mirante-core (https://github.com/rrgmc/mirante-core), and
 // adapted.
 // Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "look/ColorChooser.h"
+#include "mirante/look/ColorChooser.h"
 
-#include "look/ColorDot.h"
+#include "mirante/look/ColorDot.h"
 
 #include <QButtonGroup>
 #include <QColorDialog>
 #include <QHBoxLayout>
 #include <QToolButton>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -138,4 +138,4 @@ void ColorChooser::chooseOther()
         setColor(chosen.name());
 }
 
-} // namespace highraven
+} // namespace mirante

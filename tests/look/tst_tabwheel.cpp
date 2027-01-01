@@ -1,4 +1,4 @@
-#include "look/TabWheel.h"
+#include "mirante/look/TabWheel.h"
 
 #include <QPointingDevice>
 #include <QStyle>
@@ -9,7 +9,7 @@
 
 #include <memory>
 
-using namespace highraven;
+using namespace mirante;
 using namespace Qt::StringLiterals;
 
 // In every style that this system has, as each does something else by itself.

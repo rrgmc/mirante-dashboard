@@ -1,10 +1,10 @@
 // Copied from src/layout/LockState.cpp of mirante-core (https://github.com/rrgmc/mirante-core), and
 // adapted. Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "dashboard/layout/LockState.h"
+#include "mirante/dashboard/layout/LockState.h"
 
 #include <utility>
 
-namespace highraven
+namespace mirante
 {
 
 struct LockState::Private {
@@ -36,4 +36,4 @@ void LockState::lock()
     setUnlocked(unlocked, false);
 }
 
-} // namespace highraven
+} // namespace mirante

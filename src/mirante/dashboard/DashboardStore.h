@@ -1,6 +1,6 @@
 #pragma once
 
-#include "dashboard/Dashboard.h"
+#include "mirante/dashboard/Dashboard.h"
 
 #include <QObject>
 #include <QSet>
@@ -11,7 +11,7 @@
 #include <utility>
 #include <vector>
 
-namespace highraven
+namespace mirante
 {
 
 // The dashboards, one JSON file each in a folder, and the undo steps of their layouts, which are
@@ -120,4 +120,4 @@ private:
     QTimer m_write;
 };
 
-} // namespace highraven
+} // namespace mirante

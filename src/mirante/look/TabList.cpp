@@ -1,12 +1,12 @@
 // The idea is that of TabWidget::enableTabList of ecapplog, mine too.
-#include "look/TabList.h"
+#include "mirante/look/TabList.h"
 
 #include <QEvent>
 #include <QMenu>
 #include <QTabBar>
 #include <QTabWidget>
 
-namespace highraven
+namespace mirante
 {
 
 using namespace Qt::StringLiterals;
@@ -82,4 +82,4 @@ void TabList::openList()
     menu->popup(mapToGlobal(rect().bottomLeft()));
 }
 
-} // namespace highraven
+} // namespace mirante

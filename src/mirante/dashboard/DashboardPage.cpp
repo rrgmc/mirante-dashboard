@@ -1,13 +1,13 @@
-#include "dashboard/DashboardPage.h"
+#include "mirante/dashboard/DashboardPage.h"
 
-#include "dashboard/DashboardDisplay.h"
-#include "dashboard/DashboardStore.h"
-#include "dashboard/LayoutEditor.h"
-#include "dashboard/PanelCellFactory.h"
-#include "dashboard/layout/CellFrame.h"
-#include "dashboard/layout/LayoutView.h"
-#include "dashboard/layout/LockState.h"
-#include "dashboard/panels/PanelType.h"
+#include "mirante/dashboard/DashboardDisplay.h"
+#include "mirante/dashboard/DashboardStore.h"
+#include "mirante/dashboard/LayoutEditor.h"
+#include "mirante/dashboard/PanelCellFactory.h"
+#include "mirante/dashboard/layout/CellFrame.h"
+#include "mirante/dashboard/layout/LayoutView.h"
+#include "mirante/dashboard/layout/LockState.h"
+#include "mirante/dashboard/panels/PanelType.h"
 
 #include <QApplication>
 #include <QPaintEvent>
@@ -17,7 +17,7 @@
 #include <algorithm>
 #include <vector>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -256,4 +256,4 @@ void DashboardPage::restore()
     emit maximizedChanged();
 }
 
-} // namespace highraven
+} // namespace mirante

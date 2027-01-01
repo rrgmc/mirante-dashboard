@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace highraven
+namespace mirante
 {
 
 // What the user gives a panel to tell it from the others. The title and the colors may be empty:
@@ -16,4 +16,4 @@ struct PanelLook {
     bool operator==(const PanelLook &) const = default;
 };
 
-} // namespace highraven
+} // namespace mirante

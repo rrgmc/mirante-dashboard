@@ -1,12 +1,12 @@
 // Copied from src/layout/LayoutEditor.cpp of mirante-core (https://github.com/rrgmc/mirante-core),
 // and adapted.
 // Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "dashboard/LayoutEditor.h"
+#include "mirante/dashboard/LayoutEditor.h"
 
-#include "dashboard/DashboardStore.h"
-#include "dashboard/layout/CellFrame.h"
-#include "dashboard/layout/LayoutView.h"
-#include "dashboard/panels/PanelRegistry.h"
+#include "mirante/dashboard/DashboardStore.h"
+#include "mirante/dashboard/layout/CellFrame.h"
+#include "mirante/dashboard/layout/LayoutView.h"
+#include "mirante/dashboard/panels/PanelRegistry.h"
 
 #include <QDrag>
 #include <QInputDialog>
@@ -26,7 +26,7 @@
 #include <utility>
 #include <vector>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -702,4 +702,4 @@ void LayoutEditor::setConfirm(std::function<bool(QWidget *parent, const QString 
     d->confirm = std::move(confirm);
 }
 
-} // namespace highraven
+} // namespace mirante

@@ -1,11 +1,11 @@
 #pragma once
 
-#include "dashboard/panels/PanelLook.h"
-#include "look/Card.h"
+#include "mirante/dashboard/panels/PanelLook.h"
+#include "mirante/look/Card.h"
 
 class QLineEdit;
 
-namespace highraven
+namespace mirante
 {
 
 class ColorChooser;
@@ -28,4 +28,4 @@ private:
     SwitchBox *m_hidesHeader = nullptr;
 };
 
-} // namespace highraven
+} // namespace mirante

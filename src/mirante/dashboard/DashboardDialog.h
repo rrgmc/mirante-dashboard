@@ -4,7 +4,7 @@
 
 class QLineEdit;
 
-namespace highraven
+namespace mirante
 {
 
 class ColorChooser;
@@ -29,4 +29,4 @@ private:
     ColorChooser *m_color = nullptr;
 };
 
-} // namespace highraven
+} // namespace mirante

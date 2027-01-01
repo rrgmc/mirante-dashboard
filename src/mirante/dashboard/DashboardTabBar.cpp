@@ -1,14 +1,14 @@
 // Copied from src/ui/RootTabBar.cpp of mirante-core (https://github.com/rrgmc/mirante-core), and
 // adapted.
 // Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "dashboard/DashboardTabBar.h"
+#include "mirante/dashboard/DashboardTabBar.h"
 
-#include "dashboard/Dashboard.h"
-#include "dashboard/layout/DragMime.h"
-#include "dashboard/layout/DropOverlay.h"
-#include "look/ColorDot.h"
-#include "look/MacLook.h"
-#include "look/PlainText.h"
+#include "mirante/dashboard/Dashboard.h"
+#include "mirante/dashboard/layout/DragMime.h"
+#include "mirante/dashboard/layout/DropOverlay.h"
+#include "mirante/look/ColorDot.h"
+#include "mirante/look/MacLook.h"
+#include "mirante/look/PlainText.h"
 
 #include <QContextMenuEvent>
 #include <QHoverEvent>
@@ -21,7 +21,7 @@
 
 #include <utility>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -85,7 +85,7 @@ QString plainTabText(QString text)
 void DashboardTabBar::showDetails(int index, const Dashboard &dashboard)
 {
     setTabText(index, plainTabText(dashboard.name));
-    setTabToolTip(index, dialogs::plainToolTip(dashboard.name));
+    setTabToolTip(index, plainToolTip(dashboard.name));
     setTabIcon(index, icons::colorDot(QColor(dashboard.color)));
 }
 
@@ -128,7 +128,7 @@ void DashboardTabBar::showPageDetails(int index, const QString &title, const QIc
     // Cut here, as the style cuts the text of a tab that is narrower than it asked for at both
     // ends.
     setTabText(index, plainTabText(fontMetrics().elidedText(title, Qt::ElideRight, widestTitle)));
-    setTabToolTip(index, dialogs::plainToolTip(title));
+    setTabToolTip(index, plainToolTip(title));
     setTabIcon(index, icon);
 }
 
@@ -204,7 +204,7 @@ bool DashboardTabBar::standsOut(int index) const
 bool DashboardTabBar::event(QEvent *event)
 {
     // macOS does not mark the tab under the mouse.
-    if (!desktop::macLook()) {
+    if (!macLook()) {
         int hovered = m_hovered;
         if (event->type() == QEvent::HoverEnter || event->type() == QEvent::HoverMove)
             hovered = tabAt(static_cast<QHoverEvent *>(event)->position().toPoint());
@@ -350,4 +350,4 @@ void DashboardTabBar::dragLeaveEvent(QDragLeaveEvent * /*event*/)
     m_open.stop();
 }
 
-} // namespace highraven
+} // namespace mirante

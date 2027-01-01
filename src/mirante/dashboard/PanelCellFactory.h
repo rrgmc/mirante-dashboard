@@ -1,13 +1,13 @@
 #pragma once
 
-#include "dashboard/layout/CellFactory.h"
+#include "mirante/dashboard/layout/CellFactory.h"
 
 #include <QHash>
 #include <QObject>
 #include <QPointer>
 #include <QString>
 
-namespace highraven
+namespace mirante
 {
 
 class CellFrame;
@@ -54,4 +54,4 @@ private:
     QHash<QString, QPointer<PanelWidget>> m_widgets; // by the ID of the panel
 };
 
-} // namespace highraven
+} // namespace mirante

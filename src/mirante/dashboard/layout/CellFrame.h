@@ -10,7 +10,7 @@
 #include <memory>
 #include <optional>
 
-namespace highraven
+namespace mirante
 {
 
 // A cell: a header with a pill for the panel's type, its title, its counts, the cell menu and the
@@ -118,4 +118,4 @@ private:
     std::unique_ptr<Private> d;
 };
 
-} // namespace highraven
+} // namespace mirante

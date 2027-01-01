@@ -1,7 +1,6 @@
 # The dashboards, for any app that brings its own panels: the layout and its editor, the interface of
-# a panel, and the files. It knows nothing of sessions, and links only Qt and what is in src/look
-# (docs/milestones.md, "M28 The dashboard as a library"). tests/links checks both.
-highraven_add_library(highraven_dashboard
+# a panel, and the files.
+mirante_add_library(mirante_dashboard Mirante::Dashboard
     Dashboard.cpp Dashboard.h
     DashboardDialog.cpp DashboardDialog.h
     DashboardDisplay.cpp DashboardDisplay.h
@@ -32,4 +31,4 @@ highraven_add_library(highraven_dashboard
     panels/PanelRegistry.cpp panels/PanelRegistry.h
     panels/PanelType.cpp panels/PanelType.h
     panels/UnknownPanel.cpp panels/UnknownPanel.h)
-target_link_libraries(highraven_dashboard PUBLIC highraven_look Qt6::Widgets)
+target_link_libraries(mirante_dashboard PUBLIC mirante_look Qt6::Widgets)

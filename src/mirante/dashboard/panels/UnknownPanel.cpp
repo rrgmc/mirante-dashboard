@@ -1,12 +1,12 @@
-#include "dashboard/panels/UnknownPanel.h"
+#include "mirante/dashboard/panels/UnknownPanel.h"
 
-#include "dashboard/panels/MessagePanel.h"
-#include "look/LineIcons.h"
+#include "mirante/dashboard/panels/MessagePanel.h"
+#include "mirante/look/LineIcons.h"
 
 #include <QCoreApplication>
 #include <QGuiApplication>
 
-namespace highraven
+namespace mirante
 {
 
 QString UnknownPanelType::name() const
@@ -32,4 +32,4 @@ PanelWidget *UnknownPanelType::createWidget(QWidget *parent) const
     return new MessagePanel(icon(), name(), description(), parent);
 }
 
-} // namespace highraven
+} // namespace mirante

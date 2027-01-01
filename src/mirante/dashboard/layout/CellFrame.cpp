@@ -1,13 +1,13 @@
 // Copied from src/layout/CellFrame.cpp of mirante-core (https://github.com/rrgmc/mirante-core), and
 // adapted.
 // Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "dashboard/layout/CellFrame.h"
+#include "mirante/dashboard/layout/CellFrame.h"
 
-#include "dashboard/layout/HeaderPill.h"
-#include "look/Colors.h"
-#include "look/FrameColor.h"
-#include "look/LineIcons.h"
-#include "look/PlainText.h"
+#include "mirante/dashboard/layout/HeaderPill.h"
+#include "mirante/look/Colors.h"
+#include "mirante/look/FrameColor.h"
+#include "mirante/look/LineIcons.h"
+#include "mirante/look/PlainText.h"
 
 #include <QApplication>
 #include <QHBoxLayout>
@@ -23,7 +23,7 @@
 #include <chrono>
 #include <functional>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -263,11 +263,11 @@ void CellFrame::showTitle()
     // The icon and the color of the pill still tell the type, and its tooltip says it.
     const bool isInPill = d->isNamed && !d->titleText.isEmpty() && !d->typeName.isEmpty();
     d->type->setText(isInPill ? d->titleText : d->typeName);
-    d->type->setToolTip(dialogs::plainToolTip(
-        isInPill ? d->titleText + QLatin1Char('\n') + d->typeName : d->typeName));
+    d->type->setToolTip(
+        plainToolTip(isInPill ? d->titleText + QLatin1Char('\n') + d->typeName : d->typeName));
     const QString beside = isInPill ? QString() : d->titleText;
     d->title->setText(beside);
-    d->title->setToolTip(dialogs::plainToolTip(beside));
+    d->title->setToolTip(plainToolTip(beside));
     d->row->refresh();
 }
 
@@ -279,7 +279,7 @@ QString CellFrame::title() const
 void CellFrame::setCounts(const QString &text)
 {
     d->counts->setText(text);
-    d->counts->setToolTip(dialogs::plainToolTip(text));
+    d->counts->setToolTip(plainToolTip(text));
     d->row->refresh();
 }
 
@@ -611,4 +611,4 @@ void CellFrame::paintEvent(QPaintEvent * /*event*/)
     painter.drawPath(border);
 }
 
-} // namespace highraven
+} // namespace mirante

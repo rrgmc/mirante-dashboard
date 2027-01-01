@@ -1,6 +1,6 @@
 #pragma once
 
-#include "dashboard/DashboardPage.h"
+#include "mirante/dashboard/DashboardPage.h"
 
 #include <QMainWindow>
 
@@ -9,11 +9,11 @@
 class QStackedWidget;
 class QToolButton;
 
-namespace highraven
+namespace mirante
 {
 class DashboardTabBar;
 class EditBar;
-} // namespace highraven
+} // namespace mirante
 
 namespace example
 {
@@ -41,10 +41,10 @@ private:
 
     QString current() const; // the ID of the dashboard in sight
 
-    highraven::DashboardServices m_services;
-    std::map<QString, highraven::DashboardPage *> m_pages; // those that were shown so far
-    highraven::DashboardTabBar *m_tabs = nullptr;
-    highraven::EditBar *m_editBar = nullptr;
+    mirante::DashboardServices m_services;
+    std::map<QString, mirante::DashboardPage *> m_pages; // those that were shown so far
+    mirante::DashboardTabBar *m_tabs = nullptr;
+    mirante::EditBar *m_editBar = nullptr;
     QStackedWidget *m_stack = nullptr;
     QToolButton *m_edit = nullptr;
     QToolButton *m_add = nullptr;

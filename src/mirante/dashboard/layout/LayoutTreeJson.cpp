@@ -1,8 +1,8 @@
 // Copied from src/core/LayoutTreeJson.cpp of mirante-core (https://github.com/rrgmc/mirante-core),
 // and adapted. Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
-#include "look/FrameColor.h"
+#include "mirante/look/FrameColor.h"
 
 #include <QColor>
 #include <QJsonArray>
@@ -10,7 +10,7 @@
 
 #include <cmath>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -238,4 +238,4 @@ QJsonObject layoutToJson(const LayoutNode &node)
     return json;
 }
 
-} // namespace highraven
+} // namespace mirante

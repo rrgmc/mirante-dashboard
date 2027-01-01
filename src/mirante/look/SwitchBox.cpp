@@ -1,13 +1,13 @@
-#include "look/SwitchBox.h"
+#include "mirante/look/SwitchBox.h"
 
-#include "look/Card.h"
-#include "look/Colors.h"
+#include "mirante/look/Card.h"
+#include "mirante/look/Colors.h"
 
 #include <QPainter>
 
 #include <algorithm>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -81,4 +81,4 @@ void SwitchBox::paintEvent(QPaintEvent * /*event*/)
     }
 }
 
-} // namespace highraven
+} // namespace mirante

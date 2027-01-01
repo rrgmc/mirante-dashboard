@@ -2,15 +2,15 @@
 // adapted. Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
 #pragma once
 
-#include "dashboard/layout/DragMime.h"
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/DragMime.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <QWidget>
 
 #include <functional>
 #include <memory>
 
-namespace highraven
+namespace mirante
 {
 
 class LayoutView;
@@ -41,11 +41,11 @@ public:
     void setAcceptor(Acceptor acceptor);
 
 signals:
-    void dropped(const highraven::DropTarget &target, const highraven::DragPayload &payload);
+    void dropped(const mirante::DropTarget &target, const mirante::DragPayload &payload);
 
 private:
     struct Private;
     std::unique_ptr<Private> d;
 };
 
-} // namespace highraven
+} // namespace mirante

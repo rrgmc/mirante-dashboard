@@ -2,7 +2,7 @@
 
 #include <qpa/qwindowsysteminterface.h>
 
-namespace highraven::testing
+namespace mirante::testing
 {
 
 VirtualTime &VirtualTime::installForGui()
@@ -12,4 +12,4 @@ VirtualTime &VirtualTime::installForGui()
     return install(&QWindowSystemInterface::sendWindowSystemEvents);
 }
 
-} // namespace highraven::testing
+} // namespace mirante::testing

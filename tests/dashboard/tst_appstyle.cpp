@@ -1,7 +1,7 @@
-#include "dashboard/Dashboard.h"
-#include "dashboard/DashboardTabBar.h"
-#include "look/AppStyle.h"
-#include "look/LineIcons.h"
+#include "mirante/dashboard/Dashboard.h"
+#include "mirante/dashboard/DashboardTabBar.h"
+#include "mirante/look/AppStyle.h"
+#include "mirante/look/LineIcons.h"
 #include "support/Wait.h"
 
 #include <QCommonStyle>
@@ -15,7 +15,7 @@
 
 #include <algorithm>
 
-using namespace highraven;
+using namespace mirante;
 
 namespace
 {

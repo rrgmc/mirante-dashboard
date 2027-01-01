@@ -1,6 +1,6 @@
-#include "dashboard/layout/TabCount.h"
+#include "mirante/dashboard/layout/TabCount.h"
 
-#include "look/FrameColor.h"
+#include "mirante/look/FrameColor.h"
 
 #include <QPainter>
 #include <QTabBar>
@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -91,4 +91,4 @@ void TabCount::paintEvent(QPaintEvent * /*event*/)
     painter.drawText(rect(), Qt::AlignCenter, QString::number(m_count));
 }
 
-} // namespace highraven
+} // namespace mirante

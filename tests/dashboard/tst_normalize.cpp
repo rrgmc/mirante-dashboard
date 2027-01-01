@@ -2,7 +2,7 @@
 // and adapted. Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt Tests
 // layout::normalize(): each rule, combinations, size scaling, validity fixes, idempotence and path
 // tracking.
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <QTest>
 
@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <utility>
 
-using namespace highraven;
+using namespace mirante;
 
 namespace
 {

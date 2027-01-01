@@ -1,8 +1,8 @@
 // Copied from src/ui/FrameColour.cpp and IconTint.cpp of Mirante Pages, the author's own, and
 // adapted. Copyright (c) 2026 rrgmc, MIT license: licenses/mirante-pages.txt
-#include "look/FrameColor.h"
+#include "mirante/look/FrameColor.h"
 
-#include "look/ColorDot.h"
+#include "mirante/look/ColorDot.h"
 
 #include <QApplication>
 #include <QImage>
@@ -16,13 +16,13 @@
 #include <cstdlib>
 #include <optional>
 
-namespace highraven::framecolor
+namespace mirante::framecolor
 {
 
 namespace
 {
 
-constexpr char framedProperty[] = "highravenFramed";
+constexpr char framedProperty[] = "miranteFramed";
 
 constexpr double kHighlightContrast = 1.5; // the least of the selection with the frame
 constexpr double kIconContrast = 3.0;
@@ -186,4 +186,4 @@ QIcon readableIcon(const QIcon &icon, const QSize &size, qreal dpr, const QPalet
     return tinted(icon, size, dpr, palette.color(QPalette::Active, QPalette::WindowText));
 }
 
-} // namespace highraven::framecolor
+} // namespace mirante::framecolor

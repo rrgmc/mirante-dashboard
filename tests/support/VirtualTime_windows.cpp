@@ -2,7 +2,7 @@
 
 #include <private/qeventdispatcher_win_p.h>
 
-namespace highraven::testing
+namespace mirante::testing
 {
 
 std::unique_ptr<QAbstractEventDispatcher> systemDispatcher()
@@ -10,4 +10,4 @@ std::unique_ptr<QAbstractEventDispatcher> systemDispatcher()
     return std::make_unique<QEventDispatcherWin32>();
 }
 
-} // namespace highraven::testing
+} // namespace mirante::testing

@@ -1,10 +1,10 @@
 // Copied from src/layout/DropOverlay.cpp of mirante-core (https://github.com/rrgmc/mirante-core),
 // and adapted. Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "dashboard/layout/DropOverlay.h"
+#include "mirante/dashboard/layout/DropOverlay.h"
 
-#include "dashboard/layout/DragMime.h"
-#include "dashboard/layout/DropOverlayTarget.h"
-#include "dashboard/layout/LayoutView.h"
+#include "mirante/dashboard/layout/DragMime.h"
+#include "mirante/dashboard/layout/DropOverlayTarget.h"
+#include "mirante/dashboard/layout/LayoutView.h"
 
 #include <QApplication>
 #include <QDragEnterEvent>
@@ -23,7 +23,7 @@
 #include <functional>
 #include <vector>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -452,4 +452,4 @@ void DropOverlay::setAcceptor(Acceptor acceptor)
     d->acceptor = std::move(acceptor);
 }
 
-} // namespace highraven
+} // namespace mirante

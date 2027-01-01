@@ -1,8 +1,8 @@
 // Copied from src/layout/HeaderPill.cpp of mirante-core (https://github.com/rrgmc/mirante-core),
 // and adapted. Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "dashboard/layout/HeaderPill.h"
+#include "mirante/dashboard/layout/HeaderPill.h"
 
-#include "look/Colors.h"
+#include "mirante/look/Colors.h"
 
 #include <QEvent>
 #include <QFontMetricsF>
@@ -12,7 +12,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -302,4 +302,4 @@ void HeaderRow::relayout()
     }
 }
 
-} // namespace highraven
+} // namespace mirante

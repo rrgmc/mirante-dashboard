@@ -12,8 +12,8 @@
 class QWidget;
 
 // The color that the user gives the frame of the windows: the title bar, the menu bar, the
-// toolbars and the gaps between the panels (docs/design.md, "Window color").
-namespace highraven::framecolor
+// toolbars and the gaps between the panels.
+namespace mirante::framecolor
 {
 
 // What the settings offer, as "#rrggbb": soft colors, then muted dark ones. They fill a large part
@@ -48,4 +48,4 @@ QIcon tinted(const QIcon &icon, const QSize &size, qreal dpr, const QColor &colo
 // the window's. A color dot stays as it is.
 QIcon readableIcon(const QIcon &icon, const QSize &size, qreal dpr, const QPalette &palette);
 
-} // namespace highraven::framecolor
+} // namespace mirante::framecolor

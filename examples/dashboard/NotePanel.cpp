@@ -37,7 +37,7 @@ QIcon NotePanelType::icon() const
     return noteIcon();
 }
 
-highraven::PanelWidget *NotePanelType::createWidget(QWidget *parent) const
+mirante::PanelWidget *NotePanelType::createWidget(QWidget *parent) const
 {
     return new NotePanel(parent);
 }

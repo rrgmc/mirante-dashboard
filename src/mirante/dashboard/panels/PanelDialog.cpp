@@ -1,11 +1,11 @@
-#include "dashboard/panels/PanelDialog.h"
+#include "mirante/dashboard/panels/PanelDialog.h"
 
-#include "dashboard/panels/PanelLookForm.h"
+#include "mirante/dashboard/panels/PanelLookForm.h"
 
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
 
-namespace highraven
+namespace mirante
 {
 
 PanelDialog::PanelDialog(const PanelLook &look, QWidget *parent) : QDialog(parent)
@@ -27,4 +27,4 @@ PanelLook PanelDialog::look() const
     return m_form->look();
 }
 
-} // namespace highraven
+} // namespace mirante

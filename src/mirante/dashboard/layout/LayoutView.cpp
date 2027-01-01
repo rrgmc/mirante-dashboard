@@ -1,13 +1,13 @@
 // Copied from src/layout/LayoutView.cpp of mirante-core (https://github.com/rrgmc/mirante-core),
 // and adapted. Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "dashboard/layout/LayoutView.h"
+#include "mirante/dashboard/layout/LayoutView.h"
 
-#include "dashboard/layout/CellFactory.h"
-#include "dashboard/layout/CellFrame.h"
-#include "dashboard/layout/TabCount.h"
-#include "look/AppStyle.h"
-#include "look/FrameColor.h"
-#include "look/TabList.h"
+#include "mirante/dashboard/layout/CellFactory.h"
+#include "mirante/dashboard/layout/CellFrame.h"
+#include "mirante/dashboard/layout/TabCount.h"
+#include "mirante/look/AppStyle.h"
+#include "mirante/look/FrameColor.h"
+#include "mirante/look/TabList.h"
 
 #include <QApplication>
 #include <QEvent>
@@ -27,7 +27,7 @@
 #include <set>
 #include <utility>
 
-namespace highraven
+namespace mirante
 {
 
 namespace
@@ -852,4 +852,4 @@ void LayoutView::reattachCell(QWidget *cell)
     delete placeholder;
 }
 
-} // namespace highraven
+} // namespace mirante

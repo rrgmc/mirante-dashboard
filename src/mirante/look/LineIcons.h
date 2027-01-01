@@ -1,6 +1,6 @@
 #pragma once
 
-#include "look/PaintedIconEngine.h"
+#include "mirante/look/PaintedIconEngine.h"
 
 #include <QColor>
 #include <QIcon>
@@ -12,7 +12,7 @@
 // Line icons drawn in code, in the text color of the palette at the time they are painted, so they
 // follow a change between light and dark. Here are those of a dashboard, and what an app needs to
 // draw more of them.
-namespace highraven::icons
+namespace mirante::icons
 {
 
 enum class LineIcon {
@@ -48,4 +48,4 @@ protected:
                          const QColor &background) = 0;
 };
 
-} // namespace highraven::icons
+} // namespace mirante::icons

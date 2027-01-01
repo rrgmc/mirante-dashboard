@@ -1,13 +1,13 @@
 // Copied from src/layout/Presets.cpp of mirante-core (https://github.com/rrgmc/mirante-core), and
 // adapted.
 // Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
-#include "dashboard/layout/Presets.h"
+#include "mirante/dashboard/layout/Presets.h"
 
 #include <QCoreApplication>
 
 #include <utility>
 
-namespace highraven::presets
+namespace mirante::presets
 {
 
 namespace
@@ -127,4 +127,4 @@ LayoutNode build(int index, const LayoutNode &current, const TabTitle &tabTitle)
     return f.lastCell();
 }
 
-} // namespace highraven::presets
+} // namespace mirante::presets

@@ -1,5 +1,5 @@
 // Text from other computers in the places where Qt looks for HTML.
-#include "look/PlainText.h"
+#include "mirante/look/PlainText.h"
 #include "support/ShownText.h"
 
 #include <QLabel>
@@ -8,8 +8,8 @@
 
 #include <algorithm>
 
-using namespace highraven;
-using namespace highraven::testing;
+using namespace mirante;
+using namespace mirante::testing;
 using namespace Qt::StringLiterals;
 
 class PlainTextTest : public QObject
@@ -37,14 +37,14 @@ void PlainTextTest::showsTheSameCharacters_data()
     QTest::newRow("entity") << u"&lt;b&gt; &amp; &quot;"_s;
     QTest::newRow("entity in markup") << u"<b>a &amp; b</b>"_s;
     QTest::newRow("whole page") << u"<!DOCTYPE html><html><body><p>x</p></body></html>"_s;
-    QTest::newRow("own markup") << dialogs::plainToolTip(u"<b>x</b>"_s);
+    QTest::newRow("own markup") << plainToolTip(u"<b>x</b>"_s);
 }
 
 void PlainTextTest::showsTheSameCharacters()
 {
     QFETCH(const QString, text);
     QVERIFY(Qt::mightBeRichText(text)); // or it would say nothing
-    const QString safe = dialogs::plainToolTip(text);
+    const QString safe = plainToolTip(text);
     QVERIFY(Qt::mightBeRichText(safe)); // or the reader would see the markup
     QCOMPARE(shownBy(safe), text);
 }
@@ -64,7 +64,7 @@ void PlainTextTest::leavesOrdinaryTextAlone_data()
 void PlainTextTest::leavesOrdinaryTextAlone()
 {
     QFETCH(const QString, text);
-    QCOMPARE(dialogs::plainToolTip(text), text);
+    QCOMPARE(plainToolTip(text), text);
     QCOMPARE(shownBy(text), text);
 }
 

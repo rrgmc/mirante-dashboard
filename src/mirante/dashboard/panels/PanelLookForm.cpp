@@ -1,12 +1,12 @@
-#include "dashboard/panels/PanelLookForm.h"
+#include "mirante/dashboard/panels/PanelLookForm.h"
 
-#include "look/ColorChooser.h"
-#include "look/FrameColor.h"
-#include "look/SwitchBox.h"
+#include "mirante/look/ColorChooser.h"
+#include "mirante/look/FrameColor.h"
+#include "mirante/look/SwitchBox.h"
 
 #include <QLineEdit>
 
-namespace highraven
+namespace mirante
 {
 
 using namespace Qt::StringLiterals;
@@ -46,4 +46,4 @@ PanelLook PanelLookForm::look() const
             m_background->color()};
 }
 
-} // namespace highraven
+} // namespace mirante

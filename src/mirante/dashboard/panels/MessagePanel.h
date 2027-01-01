@@ -1,8 +1,8 @@
 #pragma once
 
-#include "dashboard/panels/PanelType.h"
+#include "mirante/dashboard/panels/PanelType.h"
 
-namespace highraven
+namespace mirante
 {
 
 // A panel that shows only an icon and a few lines of text, and keeps its settings as they are.
@@ -21,4 +21,4 @@ private:
     QJsonObject m_settings;
 };
 
-} // namespace highraven
+} // namespace mirante

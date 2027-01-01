@@ -5,12 +5,12 @@
 // - ExampleDashboards, what every app gives the library.
 // - ExampleWindow, the tabs and the dashboards.
 //
-//     highraven_dashboard_example [folder]
+//     mirante_dashboard_example [folder]
 //
 // Start only one at a time with the same folder: each would write over the files of the other.
 #include "ExampleDashboards.h"
 #include "ExampleWindow.h"
-#include "look/AppStyle.h"
+#include "mirante/look/AppStyle.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -25,7 +25,7 @@ int main(int argc, char *argv[])
     QApplication::setApplicationName(QStringLiteral("dashboard-example"));
     QApplication::setApplicationDisplayName(QStringLiteral("Dashboard Example"));
     // The widgets of the library are drawn for this style.
-    QApplication::setStyle(new highraven::AppStyle);
+    QApplication::setStyle(new mirante::AppStyle);
 
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("Shows dashboards with notes and lists."));

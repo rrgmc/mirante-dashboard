@@ -1,19 +1,19 @@
-#include "look/ColorDot.h"
+#include "mirante/look/ColorDot.h"
 
-#include "look/PaintedIconEngine.h"
+#include "mirante/look/PaintedIconEngine.h"
 
 #include <QGuiApplication>
 #include <QPalette>
 
 #include <algorithm>
 
-namespace highraven::icons
+namespace mirante::icons
 {
 
 namespace
 {
 
-const QString dotName = QStringLiteral("highraven-color-dot");
+const QString dotName = QStringLiteral("mirante-color-dot");
 
 class DotIcon : public PaintedIconEngine
 {
@@ -74,4 +74,4 @@ bool isColorDot(const QIcon &icon)
     return icon.name() == dotName;
 }
 
-} // namespace highraven::icons
+} // namespace mirante::icons

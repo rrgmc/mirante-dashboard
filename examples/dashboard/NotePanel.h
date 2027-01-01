@@ -1,6 +1,6 @@
 #pragma once
 
-#include "dashboard/panels/PanelType.h"
+#include "mirante/dashboard/panels/PanelType.h"
 
 class QPlainTextEdit;
 
@@ -9,17 +9,17 @@ namespace example
 
 // A note: a text that is edited in its place. The type is one object for the whole program, and
 // makes a widget for each panel.
-class NotePanelType : public highraven::PanelType
+class NotePanelType : public mirante::PanelType
 {
 public:
     QString id() const override;
     QString name() const override;
     QString description() const override;
     QIcon icon() const override;
-    highraven::PanelWidget *createWidget(QWidget *parent) const override;
+    mirante::PanelWidget *createWidget(QWidget *parent) const override;
 };
 
-class NotePanel : public highraven::PanelWidget
+class NotePanel : public mirante::PanelWidget
 {
     Q_OBJECT
 

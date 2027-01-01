@@ -1,4 +1,4 @@
-#include "look/TabList.h"
+#include "mirante/look/TabList.h"
 
 #include "support/Wait.h"
 
@@ -8,7 +8,7 @@
 
 #include <memory>
 
-using namespace highraven;
+using namespace mirante;
 using namespace Qt::StringLiterals;
 
 class TabListTest : public QObject

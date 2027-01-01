@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <vector>
 
-namespace highraven::testing
+namespace mirante::testing
 {
 
 using namespace std::chrono_literals;
@@ -31,8 +31,6 @@ VirtualTime &VirtualTime::install(WindowEvents windowEvents)
     installed = new VirtualTime(windowEvents);
     QCoreApplication::setEventDispatcher(installed); // the application deletes it
     TestClock::current = installed;
-    SteadyClock::setSource([] { return installed->time(); });
-    WallClock::setSource([] { return installed->wallTime(); });
     return *installed;
 }
 
@@ -47,7 +45,6 @@ VirtualTime::VirtualTime(WindowEvents windowEvents)
     : m_system(systemDispatcher()),
       m_windowEvents(windowEvents),
       m_start(std::chrono::steady_clock::now().time_since_epoch()),
-      m_wallStart(std::chrono::system_clock::now()),
       m_now(m_start.count())
 {
     connect(m_system.get(), &QAbstractEventDispatcher::aboutToBlock, this,
@@ -58,22 +55,14 @@ VirtualTime::VirtualTime(WindowEvents windowEvents)
 
 VirtualTime::~VirtualTime()
 {
-    WallClock::setSource(nullptr);
-    SteadyClock::setSource(nullptr);
     TestClock::current = nullptr;
     installed = nullptr;
 }
 
-SteadyClock::time_point VirtualTime::time() const
+std::chrono::steady_clock::time_point VirtualTime::time() const
 {
-    return SteadyClock::time_point(
-        std::chrono::duration_cast<SteadyClock::duration>(Duration(m_now.load())));
-}
-
-WallClock::time_point VirtualTime::wallTime() const
-{
-    const Duration elapsed = Duration(m_now.load()) - m_start;
-    return m_wallStart + std::chrono::duration_cast<WallClock::duration>(elapsed);
+    using Clock = std::chrono::steady_clock;
+    return Clock::time_point(std::chrono::duration_cast<Clock::duration>(Duration(m_now.load())));
 }
 
 void VirtualTime::advance(std::chrono::milliseconds by)
@@ -234,4 +223,4 @@ void VirtualTime::closingDown()
     m_system->closingDown();
 }
 
-} // namespace highraven::testing
+} // namespace mirante::testing

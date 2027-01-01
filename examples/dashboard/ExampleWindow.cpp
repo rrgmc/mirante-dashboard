@@ -1,12 +1,12 @@
 #include "ExampleWindow.h"
 
 #include "ExampleDashboards.h"
-#include "dashboard/DashboardDialog.h"
-#include "dashboard/DashboardTabBar.h"
-#include "dashboard/EditBar.h"
-#include "dashboard/PanelTypeList.h"
-#include "look/LineIcons.h"
-#include "look/TabList.h"
+#include "mirante/dashboard/DashboardDialog.h"
+#include "mirante/dashboard/DashboardTabBar.h"
+#include "mirante/dashboard/EditBar.h"
+#include "mirante/dashboard/PanelTypeList.h"
+#include "mirante/look/LineIcons.h"
+#include "mirante/look/TabList.h"
 
 #include <QHBoxLayout>
 #include <QPushButton>
@@ -20,11 +20,11 @@
 namespace example
 {
 
-using highraven::Dashboard;
-using highraven::DashboardPage;
-using highraven::DashboardStore;
-using highraven::DashboardTabBar;
-using highraven::LockState;
+using mirante::Dashboard;
+using mirante::DashboardPage;
+using mirante::DashboardStore;
+using mirante::DashboardTabBar;
+using mirante::LockState;
 
 ExampleWindow::ExampleWindow(ExampleDashboards &dashboards, QWidget *parent)
     : QMainWindow(parent), m_services(dashboards.services())
@@ -50,7 +50,7 @@ ExampleWindow::ExampleWindow(ExampleDashboards &dashboards, QWidget *parent)
     auto *row = new QHBoxLayout;
     row->setContentsMargins(6, 6, 6, 0);
     row->addWidget(m_tabs);
-    row->addWidget(new highraven::TabList(m_tabs, this)); // shows while the tabs do not all fit
+    row->addWidget(new mirante::TabList(m_tabs, this)); // shows while the tabs do not all fit
     row->addWidget(newButton);
     row->addStretch(1);
     row->addWidget(m_edit);
@@ -94,7 +94,7 @@ void ExampleWindow::buildTabs()
     // The menu of a tab has the commands that are connected here, and no others.
     connect(m_tabs, &DashboardTabBar::newRequested, this, &ExampleWindow::newDashboard);
     connect(m_tabs, &DashboardTabBar::detailsRequested, this, [this](int index) {
-        highraven::DashboardDialog::edit(m_services.store, m_tabs->dashboardAt(index), this);
+        mirante::DashboardDialog::edit(m_services.store, m_tabs->dashboardAt(index), this);
     });
     connect(m_tabs, &DashboardTabBar::duplicateRequested, this,
             [this](int index) { addTab(m_services.store.duplicate(m_tabs->dashboardAt(index))); });
@@ -103,11 +103,11 @@ void ExampleWindow::buildTabs()
 // Shows while the layout is being edited. The library has the bar, and the app its buttons.
 void ExampleWindow::buildEditBar()
 {
-    m_editBar = new highraven::EditBar;
+    m_editBar = new mirante::EditBar;
     m_add = new QToolButton;
     m_add->setObjectName(QStringLiteral("addPanel"));
     m_add->setText(tr("Add Panel"));
-    m_add->setIcon(highraven::icons::icon(highraven::icons::LineIcon::AddPanel));
+    m_add->setIcon(mirante::icons::icon(mirante::icons::LineIcon::AddPanel));
     m_add->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     m_add->setAutoRaise(true);
     connect(m_add, &QToolButton::clicked, this, &ExampleWindow::chooseNewPanel);
@@ -175,10 +175,10 @@ void ExampleWindow::showEditing()
 void ExampleWindow::chooseNewPanel()
 {
     DashboardPage *page = m_pages.at(current());
-    auto *popup = new highraven::PanelTypePopup(m_services.registry, this); // deletes itself
+    auto *popup = new mirante::PanelTypePopup(m_services.registry, this); // deletes itself
     // A click puts the panel in an empty cell, or beside the largest one. A drag puts it anywhere.
-    connect(popup, &highraven::PanelTypePopup::picked, page, &DashboardPage::addPanel);
-    connect(popup, &highraven::PanelTypePopup::dragStarted, page,
+    connect(popup, &mirante::PanelTypePopup::picked, page, &DashboardPage::addPanel);
+    connect(popup, &mirante::PanelTypePopup::dragStarted, page,
             [this, page](const QString &type) { m_services.editor.dragNewPanel(page, type); });
     popup->showUnder(m_add);
 }

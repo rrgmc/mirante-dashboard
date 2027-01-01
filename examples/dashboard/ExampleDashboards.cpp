@@ -11,14 +11,14 @@
 namespace example
 {
 
-void ExampleRules::convert(highraven::Dashboard & /*dashboard*/) const {}
+void ExampleRules::convert(mirante::Dashboard & /*dashboard*/) const {}
 
-void ExampleRules::changeIds(highraven::Panel & /*panel*/,
+void ExampleRules::changeIds(mirante::Panel & /*panel*/,
                              const QHash<QString, QString> & /*given*/) const
 {
 }
 
-void addPanelTypes(highraven::PanelRegistry &registry)
+void addPanelTypes(mirante::PanelRegistry &registry)
 {
     registry.add(std::make_unique<NotePanelType>());
     registry.add(std::make_unique<ListPanelType>());
@@ -44,7 +44,7 @@ ExampleDashboards::ExampleDashboards(const QString &folder)
     m_store.load();
 }
 
-highraven::DashboardServices ExampleDashboards::services()
+mirante::DashboardServices ExampleDashboards::services()
 {
     return {m_store, m_registry, m_editor, m_locks, m_display};
 }

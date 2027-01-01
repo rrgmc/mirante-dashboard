@@ -1,10 +1,10 @@
-#include "dashboard/panels/PanelType.h"
+#include "mirante/dashboard/panels/PanelType.h"
 
-#include "dashboard/panels/PanelDialog.h"
+#include "mirante/dashboard/panels/PanelDialog.h"
 
 #include <QHash>
 
-namespace highraven
+namespace mirante
 {
 
 void PanelWidget::edit()
@@ -39,4 +39,4 @@ QStringList toldApart(const QStringList &names)
     return told;
 }
 
-} // namespace highraven
+} // namespace mirante

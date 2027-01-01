@@ -3,7 +3,7 @@
 #include <QString>
 #include <QTextDocument>
 
-namespace highraven::testing
+namespace mirante::testing
 {
 
 // What a tooltip or a label that looks for HTML shows of a text. A character that is no text, such
@@ -17,4 +17,4 @@ inline QString shownBy(const QString &text)
     return document.toPlainText();
 }
 
-} // namespace highraven::testing
+} // namespace mirante::testing

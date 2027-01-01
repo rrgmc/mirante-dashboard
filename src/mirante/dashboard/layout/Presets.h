@@ -2,17 +2,17 @@
 // adapted. Copyright (c) 2026 Rangel Reale, MIT license: licenses/mirante-core.txt
 #pragma once
 
-#include "dashboard/layout/LayoutTree.h"
+#include "mirante/dashboard/layout/LayoutTree.h"
 
 #include <QString>
 #include <QStringList>
 
 #include <functional>
 
-// The starting layouts (docs/design.md, "Panels and layout"), offered for an empty dashboard and in
+// The starting layouts, offered for an empty dashboard and in
 // the menu while editing.
 
-namespace highraven::presets
+namespace mirante::presets
 {
 
 // Their names, translated.
@@ -24,4 +24,4 @@ QStringList names();
 LayoutNode build(int index, const LayoutNode &current = {},
                  const std::function<QString(const Panel &)> &tabTitle = {});
 
-} // namespace highraven::presets
+} // namespace mirante::presets

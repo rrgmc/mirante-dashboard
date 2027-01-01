@@ -6,7 +6,7 @@
 
 #include <memory>
 
-namespace highraven
+namespace mirante
 {
 
 // Which dashboard is unlocked for editing: one at most, in all windows together. Every dashboard
@@ -33,4 +33,4 @@ private:
     std::unique_ptr<Private> d;
 };
 
-} // namespace highraven
+} // namespace mirante

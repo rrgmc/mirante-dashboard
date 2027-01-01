@@ -2,13 +2,13 @@
 // (https://github.com/rrgmc/mirante-core), and adapted. Copyright (c) 2026 Rangel Reale, MIT
 // license: licenses/mirante-core.txt Tests of HeaderPill and HeaderRow: the parts of a cell header
 // and the order in which they give way in a narrow cell.
-#include "dashboard/layout/HeaderPill.h"
+#include "mirante/dashboard/layout/HeaderPill.h"
 
 #include <QFontMetricsF>
 #include <QPixmap>
 #include <QTest>
 
-using namespace highraven;
+using namespace mirante;
 
 class TestHeaderPill : public QObject
 {

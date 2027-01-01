@@ -7,7 +7,7 @@
 
 #include <vector>
 
-namespace highraven
+namespace mirante
 {
 
 // A label for cell headers. It cuts its text with an ellipsis to fit its
@@ -91,4 +91,4 @@ private:
     std::vector<QWidget *> m_shrinkOrder;
 };
 
-} // namespace highraven
+} // namespace mirante
