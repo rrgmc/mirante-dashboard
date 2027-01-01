@@ -1,1 +1,0 @@
-- Each release has the example app as a setup for Windows and a disk image for macOS, to try the dashboards without building anything.
