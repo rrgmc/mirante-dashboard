@@ -22,12 +22,12 @@ High Raven keeps its own copy and does not change until P3. Until then a fix in 
 
 ## P1 The library by itself
 
-1. [ ] Copy `src/look`, `src/dashboard`, their tests and the example, without a change, in one commit. It names the commit of High Raven that they come from.
-2. [ ] Rename: the namespace, the targets, the folders and the internal names that had "highraven" in them.
-3. [ ] Accept a dragged panel only from the same program. Two apps with this library share the format of a drag, and a panel type of one means nothing in the other.
-4. [ ] Build without High Raven: CMake files, presets and the setup of Qt. The tests bring their own helpers for waiting and for moving time, cut down to what they use.
-5. [ ] Test that another project can import it: `tests/consumer` is a small project that fetches this one as an app would, builds and runs.
-6. [ ] Write the README, `CLAUDE.md` and the notes on the design and the file format.
+1. [x] Copy `src/look`, `src/dashboard`, their tests and the example, without a change, in one commit. It names the commit of High Raven that they come from.
+2. [x] Rename: the namespace, the targets, the folders and the internal names that had "highraven" in them.
+3. [x] Accept a dragged panel only from the same program. Two apps with this library share the format of a drag, and a panel type of one means nothing in the other.
+4. [x] Build without High Raven: CMake files, presets and the setup of Qt. The tests bring their own helpers for waiting and for moving time, cut down to what they use.
+5. [x] Test that another project can import it: `tests/consumer` is a small project that fetches this one as an app would, builds and runs.
+6. [x] Write the README, `CLAUDE.md` and the notes on the design and the file format.
 
 Done when all tests pass in a build of this repository alone, and the consumer builds with nothing but Qt and this repository.
 

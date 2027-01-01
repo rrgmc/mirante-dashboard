@@ -85,9 +85,9 @@ private slots:
         QVERIFY(!dragPayload(&empty));
         const auto read = [](QJsonObject json, qint64 process) {
             json.insert("process", process);
-            QMimeData data;
-            data.setData(QLatin1String(dragMimeType), QJsonDocument(json).toJson());
-            return dragPayload(&data);
+            QMimeData carried;
+            carried.setData(QLatin1String(dragMimeType), QJsonDocument(json).toJson());
+            return dragPayload(&carried);
         };
         const qint64 own = QCoreApplication::applicationPid();
         QVERIFY(read({{"newType", "beta"}}, own));

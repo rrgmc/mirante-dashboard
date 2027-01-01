@@ -1,0 +1,1 @@
+- The first version of the library, with the dashboards of High Raven: `Mirante::Dashboard` and `Mirante::Look`.
