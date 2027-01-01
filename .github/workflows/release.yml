@@ -2,9 +2,9 @@
 # template for a Go or Rust library.
 name: Release
 
-# Pushing a tag vX.Y.Z (or vX.Y.Z-rc.N, a prerelease) checks that it matches CMakeLists.txt, and
-# publishes the GitHub release: the changelog section as notes, no files, as apps build from the
-# archive of the tag. It compiles and tests nothing. To redo a failed run, re-run its failed jobs.
+# Pushing a tag vX.Y.Z (or vX.Y.Z-rc.N, a prerelease) checks that it matches CMakeLists.txt, runs CI
+# on every platform, and publishes the GitHub release: the changelog section as notes, no files, as
+# apps build from the archive of the tag. To redo a failed run, re-run its failed jobs.
 run-name: Release ${{ github.ref_name }}
 
 on:
@@ -24,8 +24,13 @@ jobs:
     with:
       version-files: CMakeLists.txt
 
+  # Every platform must pass CI before the release is published.
+  ci:
+    needs: check
+    uses: ./.github/workflows/ci.yml
+
   publish:
-    needs: [check]
+    needs: [check, ci]
     permissions:
       contents: write
     uses: RangelReale/personal-ai-rules/.github/workflows/release-publish.yml@v1.16.0

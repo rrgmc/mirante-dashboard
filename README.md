@@ -2,7 +2,7 @@
 
 A library for Qt Widgets apps that show dashboards. The user adds panels, drags them, splits the space between them and groups them in tabs, over any number of dashboards. Your app brings its own panels, data and window.
 
-It is C++20 and needs Qt 6.10 or newer with Qt Widgets, and CMake 3.25. It is for apps on Windows, macOS and Linux. So far it was built and tested on macOS alone ([the plan](docs/plan.md)).
+It is C++20 and needs Qt 6.10 or newer with Qt Widgets, and CMake 3.25. It is for apps on Windows, macOS and Linux. CI builds and tests it on all three.
 
 ## Use it in an app
 
