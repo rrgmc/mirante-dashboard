@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Mirante Dashboard</title>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#5b21b6"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="8" y="8" width="240" height="240" rx="52"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="8" y="8" width="240" height="240" fill="url(#background)"/>
+    <path d="M8 214 C80 200 170 168 248 174 V248 H8 Z" fill="#a78bfa"/>
+  </g>
+  <rect x="36" y="36" width="184" height="126" rx="16" fill="#ffffff"/>
+  <path d="M70 136 L99 66 L128 112 L157 66 L186 136" fill="none" stroke="#5b21b6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="36" y="176" width="110" height="44" rx="14" fill="#ffffff"/>
+  <rect x="160" y="176" width="60" height="44" rx="14" fill="#fbbf24"/>
+</svg>
