@@ -1,5 +1,7 @@
 #pragma once
 
+#include "mirante/dashboard/layout/LayoutTree.h"
+
 #include <QColor>
 #include <QPointer>
 #include <QString>
@@ -57,6 +59,16 @@ public:
     bool isCellMaximized(const QWidget *cell = nullptr) const;
     bool canMaximize() const;
 
+    // For the keys of the app, which chooses them. Neither does anything while a cell is maximized.
+    // They give the focus to the cell, as a click on its header does, and Tab goes on into it.
+    //
+    // Moves the focus to the next cell on that side, and to the first cell when none in sight has
+    // it. At the edge of the dashboard it stays.
+    void moveFocus(Edge side);
+    // Opens another tab of the tab group that the focused cell is in, 1 for the next and -1 for the
+    // one before, and goes round at the ends. Of groups in each other it is the innermost one.
+    void switchTab(int step);
+
     // Of the gaps between the panels and around them. None is that of the system. Again after a
     // change of the app's palette.
     void setFrameColor(const QColor &color);
@@ -71,6 +83,7 @@ private:
     void focusMovedTo(QWidget *widget);
     void showFocus();
     void restore();
+    void focusCell(QWidget *cell);
     QWidget *cellToMaximize() const;
     CellFrame *cellWith(const QString &item) const;
 

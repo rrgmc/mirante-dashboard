@@ -829,10 +829,12 @@ void TestLayoutView::maximizeButton()
 
     frame.setMaximizeButtonVisible(true);
     QVERIFY(button->isVisibleTo(&frame));
-    const QString shortcut =
-        QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_M).toString(QKeySequence::NativeText);
-    QVERIFY(button->toolTip().startsWith(QStringLiteral("Maximize")));
-    QVERIFY(button->toolTip().contains(shortcut));
+    // It names a key only when there is one.
+    QCOMPARE(button->toolTip(), QStringLiteral("Maximize"));
+    const QKeySequence key(Qt::CTRL | Qt::ALT | Qt::Key_Z);
+    const QString shortcut = key.toString(QKeySequence::NativeText);
+    frame.setMaximizeKey(key);
+    QCOMPARE(button->toolTip(), QStringLiteral("Maximize (%1)").arg(shortcut));
     QVERIFY(!button->icon().isNull());
 
     QSignalSpy requested(&frame, &CellFrame::maximizeRequested);
@@ -840,10 +842,12 @@ void TestLayoutView::maximizeButton()
     QCOMPARE(requested.count(), 1);
 
     frame.setMaximized(true);
-    QVERIFY(button->toolTip().startsWith(QStringLiteral("Restore")));
-    QVERIFY(button->toolTip().contains(shortcut));
+    QCOMPARE(button->toolTip(), QStringLiteral("Restore (%1)").arg(shortcut));
+    QCOMPARE(button->accessibleName(), QStringLiteral("Restore"));
+    frame.setMaximizeKey({});
+    QCOMPARE(button->toolTip(), QStringLiteral("Restore"));
     frame.setMaximized(false);
-    QVERIFY(button->toolTip().startsWith(QStringLiteral("Maximize")));
+    QCOMPARE(button->toolTip(), QStringLiteral("Maximize"));
 
     frame.setMaximizeButtonVisible(false);
     QVERIFY(!button->isVisibleTo(&frame));

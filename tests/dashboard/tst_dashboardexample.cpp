@@ -13,6 +13,7 @@
 #include <QAbstractButton>
 #include <QContextMenuEvent>
 #include <QJsonArray>
+#include <QKeySequence>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMenu>
@@ -127,6 +128,51 @@ private slots:
         stop();
         start();
         QCOMPARE(dashboardTabs()->count(), 2);
+    }
+
+    // The keys of the window, and the one that the maximize button names.
+    void keys()
+    {
+        start();
+        LayoutNode tabs;
+        tabs.kind = LayoutNode::Kind::Tabs;
+        tabs.children = {cell("list", {}), cell("note", {})};
+        tabs.titles = {"List", "Note"};
+        LayoutNode split;
+        split.kind = LayoutNode::Kind::Split;
+        split.children = {cell("note", {}), tabs};
+        split.sizes = {1, 1};
+        store().setLayout(id(), split);
+        window->activateWindow();
+        QVERIFY(testing::waitForWindowActive(window.get()));
+        const auto frame = [this](const NodePath &path) {
+            return qobject_cast<CellFrame *>(page()->view()->cellAt(path));
+        };
+        const auto press = [this](QKeyCombination key) {
+            QTest::keyClick(window.get(), key.key(), key.keyboardModifiers());
+        };
+
+        frame({0})->setFocus();
+        QTRY_VERIFY(frame({0})->isCellFocused());
+        press(Qt::CTRL | Qt::ALT | Qt::Key_Right);
+        QVERIFY(frame({1, 0})->isCellFocused());
+        const auto next = QKeySequence::keyBindings(QKeySequence::NextChild);
+        QVERIFY(!next.isEmpty());
+        for (const QKeySequence &key : next) {
+            const int before = tabBar()->currentIndex();
+            press(key[0]);
+            QCOMPARE(tabBar()->currentIndex(), 1 - before);
+        }
+
+        const QKeySequence maximize(Qt::CTRL | Qt::SHIFT | Qt::Key_M);
+        QVERIFY(frame({0})
+                    ->findChild<QAbstractButton *>("maximizeButton")
+                    ->toolTip()
+                    .contains(maximize.toString(QKeySequence::NativeText)));
+        press(maximize[0]);
+        QVERIFY(page()->isCellMaximized());
+        press(maximize[0]);
+        QVERIFY(!page()->isCellMaximized());
     }
 
     // The menu of a tab has what this app can do, and nothing that only another one can.
