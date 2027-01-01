@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2027-01-01
+
+### Changed
+
+- The disk image of the example app is signed and notarized by Apple, so macOS starts it without a detour through System Settings.
+
 ## [1.1.0] - 2027-01-01
 
 ### Added
