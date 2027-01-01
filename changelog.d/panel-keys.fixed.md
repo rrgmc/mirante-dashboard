@@ -1,0 +1,1 @@
+- The tooltip of the maximize button no longer names Ctrl+Shift+M in an app that has no such key. An app that has one gives it to `DashboardDisplay::setMaximizeKey()`.

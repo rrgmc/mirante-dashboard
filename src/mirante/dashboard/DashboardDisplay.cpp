@@ -27,4 +27,12 @@ void DashboardDisplay::setShowsHiddenTitleBars(bool shows)
     emit showsHiddenTitleBarsChanged();
 }
 
+void DashboardDisplay::setMaximizeKey(const QKeySequence &key)
+{
+    if (key == m_maximizeKey)
+        return;
+    m_maximizeKey = key;
+    emit maximizeKeyChanged();
+}
+
 } // namespace mirante

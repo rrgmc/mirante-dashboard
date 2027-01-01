@@ -6,6 +6,7 @@
 
 #include <QFrame>
 #include <QIcon>
+#include <QKeySequence>
 
 #include <memory>
 #include <optional>
@@ -87,6 +88,8 @@ public:
     void setMenuButtonVisible(bool visible);
     // Switches the button between "Maximize" and "Restore".
     void setMaximized(bool maximized);
+    // Named in the tooltip of the button. An empty one, as at first, is not.
+    void setMaximizeKey(const QKeySequence &key);
 
 signals:
     void menuRequested(const QPoint &globalPos);
@@ -105,6 +108,7 @@ protected:
 
 private:
     void showTitle();
+    void showMaximizeTip();
     void placeHeader();
     void placeOverBody();
     void showHeaderOverBody();

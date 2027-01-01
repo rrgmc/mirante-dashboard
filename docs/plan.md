@@ -47,7 +47,7 @@ This is work in High Raven's repository, in one pull request, while no other wor
 2. [ ] Add `cmake/HighRavenDashboard.cmake`, which fetches the release as `cmake/HighRavenShared.cmake` does for another one.
 3. [ ] Give the two libraries High Raven's own options: hardening in every build, and the sanitizers in theirs. The thread sanitizer needs them in all code.
 4. [ ] Delete `src/look`, `src/dashboard`, their tests, the example and their checks in `tests/links`.
-5. [ ] Change the includes and the names in about 75 source and 25 test files.
+5. [ ] Change the includes and the names in about 75 source and 25 test files. Give the key of "Maximize Panel" to `DashboardDisplay::setMaximizeKey()`, or its tooltip no longer names it.
 6. [ ] Add this library's license to High Raven's packages, and change its documents.
 7. [ ] Check that High Raven opens its saved dashboards without a difference, and looks the same.
 

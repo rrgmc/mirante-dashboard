@@ -11,7 +11,6 @@
 
 #include <QApplication>
 #include <QHBoxLayout>
-#include <QKeySequence>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
@@ -133,6 +132,7 @@ struct CellFrame::Private {
     bool isHeaderHidden = false;
     bool isHeaderShownInEditMode = true;
     bool isMaximized = false;
+    QKeySequence maximizeKey;
     bool isHeaderInPlace = true;
     QWidget *edge = nullptr; // at the top, over the body, while the header is hidden
     QTimer showHeader;
@@ -559,13 +559,24 @@ void CellFrame::setMaximized(bool maximized)
 {
     d->isMaximized = maximized;
     placeHeader();
-    const QString key =
-        QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_M).toString(QKeySequence::NativeText);
     d->maximizeButton->setIcon(
         icons::icon(maximized ? icons::LineIcon::Restore : icons::LineIcon::Maximize));
-    d->maximizeButton->setToolTip(maximized ? tr("Restore (%1)").arg(key)
-                                            : tr("Maximize (%1)").arg(key));
     d->maximizeButton->setAccessibleName(maximized ? tr("Restore") : tr("Maximize"));
+    showMaximizeTip();
+}
+
+void CellFrame::setMaximizeKey(const QKeySequence &key)
+{
+    d->maximizeKey = key;
+    showMaximizeTip();
+}
+
+void CellFrame::showMaximizeTip()
+{
+    const QString key = d->maximizeKey.toString(QKeySequence::NativeText);
+    const QString name = d->maximizeButton->accessibleName();
+    //: The name of a button and its key
+    d->maximizeButton->setToolTip(key.isEmpty() ? name : tr("%1 (%2)").arg(name, key));
 }
 
 QColor CellFrame::headerColor() const

@@ -50,6 +50,7 @@ QWidget *PanelCellFactory::createCell(const std::optional<Panel> &panel, QWidget
     frame->setCounts(widget->counts());
     frame->setItemCount(widget->itemCount());
     frame->setMaximizeButtonVisible(true);
+    frame->setMaximizeKey(m_display.maximizeKey());
     showLook(frame, widget, *panel);
 
     connect(widget, &PanelWidget::settingsChanged, this, [this, widget, id = panel->id] {
@@ -84,6 +85,8 @@ QWidget *PanelCellFactory::createCell(const std::optional<Panel> &panel, QWidget
     };
     connect(&m_display, &DashboardDisplay::hidesTitleBarsChanged, widget, showAgain);
     connect(&m_display, &DashboardDisplay::showsHiddenTitleBarsChanged, widget, showAgain);
+    connect(&m_display, &DashboardDisplay::maximizeKeyChanged, frame,
+            [this, frame] { frame->setMaximizeKey(m_display.maximizeKey()); });
     connect(widget, &PanelWidget::countsChanged, frame, [frame, widget] {
         frame->setCounts(widget->counts());
         frame->setItemCount(widget->itemCount());
