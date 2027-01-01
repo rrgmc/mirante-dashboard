@@ -54,5 +54,17 @@ The library never opens a folder that the app did not name, and the app gives th
 - **Qt is inside,** as libraries of its own, which its license asks for. The license texts are in the package.
 - **The setup** comes from Inno Setup through CPack. It installs for one user, so it needs no administrator.
 - **The disk image** has one app for Apple silicon and Intel, from the preset `macos-package`.
-- **Neither names a developer.** Windows and macOS warn before the first start.
+- **The disk image is signed and notarized,** so macOS starts the app. `cpack` signs it without a name, and a job of the release signs it again with `packaging/sign.sh`. That job alone has the secrets, and runs nothing of the build.
+- **The setup is not signed,** and Windows warns before it runs.
 - **The release starts each package** on a fresh computer before it publishes them. A missing library would show only there.
+
+The secrets are in the environment `release` of the repository on GitHub, which admits only tags `v*`. A release stops when one is missing:
+
+| Secret | Value |
+|---|---|
+| `MACOS_CERTIFICATE_P12` | the certificate "Developer ID Application" with its private key, exported as a `.p12` file, in base64 |
+| `MACOS_CERTIFICATES_P12_B64` | not needed: a second such file with the same password, when the certificate is in that one |
+| `MACOS_CERTIFICATE_PASSWORD` | the password of the files |
+| `NOTARY_API_KEY` | the contents of an App Store Connect API key, `AuthKey_<key ID>.p8` |
+| `NOTARY_API_KEY_ID` | the ID of that key |
+| `NOTARY_API_ISSUER` | the issuer ID above the list of keys in App Store Connect |
