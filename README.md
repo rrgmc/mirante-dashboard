@@ -1,2 +1,61 @@
-# mirante-dashboard
-mirante-dashboard
+# Mirante Dashboard
+
+A library for Qt Widgets apps that show dashboards. The user adds panels, drags them, splits the space between them and groups them in tabs, over any number of dashboards. Your app brings its own panels, data and window.
+
+It is C++20 and needs Qt 6.10 or newer with Qt Widgets, and CMake 3.25. It is for apps on Windows, macOS and Linux. So far it was built and tested on macOS alone ([the plan](docs/plan.md)).
+
+## Use it in an app
+
+Your app finds its own Qt, fetches a release and links the library, which is then compiled with the app:
+
+```cmake
+find_package(Qt6 6.10 REQUIRED COMPONENTS Widgets)
+
+include(FetchContent)
+FetchContent_Declare(mirante_dashboard
+    URL https://github.com/rrgmc/mirante-dashboard/archive/refs/tags/v0.1.0.tar.gz
+    URL_HASH SHA256=<the checksum of that file>
+    SYSTEM) # its headers never trip your warnings
+FetchContent_MakeAvailable(mirante_dashboard)
+
+target_link_libraries(my_app PRIVATE Mirante::Dashboard)
+```
+
+There is no release yet. To build with a checkout of this repository in place of a release, configure your app with `-DFETCHCONTENT_SOURCE_DIR_MIRANTE_DASHBOARD=<the folder of the checkout>`.
+
+| Target | Has |
+|---|---|
+| `Mirante::Dashboard` | the dashboards, and `Mirante::Look` with them |
+| `Mirante::Look` | the style of the app, and general widgets such as `Card`, `SwitchBox`, `ColorChooser` and `TabList` |
+
+## What an app writes
+
+1. **Its panels:** for each kind a `PanelType` and a `PanelWidget`.
+2. **Its rules:** a `DashboardRules`, which converts what an earlier version of the app saved.
+3. **The shared objects,** one set for the whole program: `PanelRegistry`, `DashboardStore`, `LayoutEditor`, `LockState` and `DashboardDisplay`.
+4. **Its window:** a `DashboardPage` for each dashboard and, when there is more than one, a `DashboardTabBar` with them. The buttons are the app's.
+
+[`tests/consumer/main.cpp`](tests/consumer/main.cpp) is the least that an app needs, in one file. [`examples/dashboard`](examples/dashboard) is a small app with tabs, a note panel and a list panel. Start it with `task example`.
+
+[The design](docs/design.md) says what each part does, and [the file format](docs/format.md) what is saved.
+
+## Work on the library
+
+```sh
+task setup   # downloads Qt into $QT_ROOT or .qt/ (needs uv)
+task test    # builds, and runs the tests
+```
+
+Without [go-task](https://taskfile.dev): run `scripts/setup.sh` or `scripts/setup.ps1`, then `cmake --preset macos`, `cmake --build --preset macos` and `ctest --preset macos`, or the same with `windows` or `linux`.
+
+## Where it comes from
+
+The code was written for [High Raven](https://github.com/rrgmc/highraven). The layout, its editor and the row of tabs came there from [Mirante](https://github.com/rrgmc/mirante-core), an app that is no longer maintained. Files that were copied say so at their start, and `licenses/` has the licenses.
+
+## Author
+
+Rangel Reale <realerangel@gmail.com>
+
+## License
+
+[MIT](LICENSE)
