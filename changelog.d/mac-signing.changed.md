@@ -1,1 +1,0 @@
-- The disk image of the example app is signed and notarized by Apple, so macOS starts it without a detour through System Settings.
