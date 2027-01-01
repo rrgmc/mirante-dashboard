@@ -34,7 +34,7 @@ Done when all tests pass in a build of this repository alone, and the consumer b
 ## P2 Ready for other repositories
 
 1. [x] Add CI on Windows, macOS and Linux.
-2. [ ] Make the repository public. `FetchContent` cannot read the archive of a private one without a token, and High Raven is public.
+2. [x] Make the repository public. `FetchContent` cannot read the archive of a private one without a token, and High Raven is public.
 3. [ ] Release `v0.1.0`.
 
 Done when an app can fetch `v0.1.0` by its address and checksum on all three systems.
@@ -43,7 +43,7 @@ Done when an app can fetch `v0.1.0` by its address and checksum on all three sys
 
 This is work in High Raven's repository, in one pull request, while no other work changes its UI.
 
-1. [ ] Compare High Raven's copy with the commit that P1 names, and bring over what changed there since.
+1. [ ] Compare High Raven's copy with the commit that P1 names, and bring over what changed there since. In the other direction there is nothing to bring: Windows and Linux needed no fix in `src/`, only one in `tests/dashboard/tst_dropoverlay.cpp`, for a name that hid a member.
 2. [ ] Add `cmake/HighRavenDashboard.cmake`, which fetches the release as `cmake/HighRavenShared.cmake` does for another one.
 3. [ ] Give the two libraries High Raven's own options: hardening in every build, and the sanitizers in theirs. The thread sanitizer needs them in all code.
 4. [ ] Delete `src/look`, `src/dashboard`, their tests, the example and their checks in `tests/links`.
