@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2027-01-01
+
+### Added
+
+- Each release has the example app as a setup for Windows and a disk image for macOS, to try the dashboards without building anything.
+
 ## [1.0.0] - 2027-01-01
 
 ### Added
