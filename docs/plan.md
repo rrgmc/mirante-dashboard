@@ -35,7 +35,7 @@ Done when all tests pass in a build of this repository alone, and the consumer b
 
 1. [x] Add CI on Windows, macOS and Linux.
 2. [x] Make the repository public. `FetchContent` cannot read the archive of a private one without a token, and High Raven is public.
-3. [ ] Release `v0.1.0`.
+3. [x] Release `v0.1.0`.
 
 Done when an app can fetch `v0.1.0` by its address and checksum on all three systems.
 
